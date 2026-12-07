@@ -1,6 +1,6 @@
-# AuraQuiz
+# GoDoCards
 
-AuraQuiz is an Android quiz application written in **Kotlin** with **Jetpack Compose** and **Material 3**. It turns your
+GoDoCards is an Android quiz application written in **Kotlin** with **Jetpack Compose** and **Material 3**. It turns your
 lock screen into a bite-sized trivia game and manages a spaced-repetition card system (FSRS) so you can learn anything
 in the moments before you unlock your phone.
 
