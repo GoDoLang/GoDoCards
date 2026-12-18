@@ -31,7 +31,10 @@ fun CardTypeSelector(
         onExpandedChange = { expanded = !expanded }
     ) {
         OutlinedTextField(
-            value = selectedType.name.replace("_", " "),
+            value = stringResource(
+                if (selectedType == CardType.MULTIPLE_CHOICE) R.string.multiple_choice_type
+                else R.string.flashcard_type
+            ),
             onValueChange = {},
             readOnly = true,
             label = { Text(stringResource(R.string.card_type)) },
@@ -46,9 +49,11 @@ fun CardTypeSelector(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            CardType.entries.forEach { type ->
+            listOf(CardType.FLASHCARD, CardType.MULTIPLE_CHOICE).forEach { type ->
                 DropdownMenuItem(
-                    text = { Text(type.name.replace("_", " ")) },
+                    text = {
+                        Text(stringResource(if (type == CardType.MULTIPLE_CHOICE) R.string.multiple_choice_type else R.string.flashcard_type))
+                    },
                     onClick = {
                         onTypeSelected(type)
                         expanded = false

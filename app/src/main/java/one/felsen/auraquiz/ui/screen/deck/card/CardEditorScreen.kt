@@ -27,12 +27,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import one.felsen.auraquiz.data.card.CardData
 import one.felsen.auraquiz.data.card.CardEntity
+import one.felsen.auraquiz.data.card.CardType
 import one.felsen.auraquiz.ui.screen.settings.components.SettingToggleRow
 
 @Composable
@@ -43,7 +45,10 @@ fun CardEditorScreen(
     initialCard: CardEntity? = null,
 ) {
     val data = initialCard?.data
-//    var selectedCardType by remember { mutableStateOf(CardType.FLASHCARD) }
+    val initialMultipleChoice = data as? CardData.MultipleChoice
+    var selectedCardType by remember(initialCard?.id) {
+        mutableStateOf(if (initialMultipleChoice != null) CardType.MULTIPLE_CHOICE else CardType.FLASHCARD)
+    }
 
     val scrollState = rememberScrollState()
 
@@ -56,6 +61,13 @@ fun CardEditorScreen(
     var front by remember { mutableStateOf(if(data is CardData.Flashcard) data.front else "") }
     var back by remember { mutableStateOf(if(data is CardData.Flashcard) data.back else "") }
     var random by remember { mutableStateOf(if(data is CardData.Flashcard) data.random else false) }
+    var question by remember(initialCard?.id) { mutableStateOf(initialMultipleChoice?.question ?: "") }
+    var correctAnswer by remember(initialCard?.id) { mutableStateOf(initialMultipleChoice?.answer ?: "") }
+    val distractors = remember(initialCard?.id) {
+        mutableStateListOf<String>().apply { addAll(initialMultipleChoice?.distractorAnswers.orEmpty()) }
+    }
+    val validMultipleChoice = question.isNotBlank() && correctAnswer.isNotBlank() &&
+        distractors.any { it.isNotBlank() && !it.trim().equals(correctAnswer.trim(), ignoreCase = true) }
 
     Scaffold(
         topBar = {
@@ -73,15 +85,28 @@ fun CardEditorScreen(
                         )
                     }
                 }
-                TextButton(onClick = {
-                    onSave(
-                        title, hint, explanation, CardData.Flashcard(
+                TextButton(
+                    enabled = selectedCardType != CardType.MULTIPLE_CHOICE || validMultipleChoice,
+                    onClick = {
+                        val cardData = when (selectedCardType) {
+                            CardType.MULTIPLE_CHOICE -> {
+                                val normalizedAnswer = correctAnswer.trim()
+                                val normalizedDistractors = distractors
+                                    .map(String::trim)
+                                    .filter { it.isNotEmpty() }
+                                    .filterNot { it.equals(normalizedAnswer, ignoreCase = true) }
+                                    .distinctBy { it.lowercase() }
+                                CardData.MultipleChoice(question.trim(), normalizedAnswer, normalizedDistractors)
+                            }
+                            else -> CardData.Flashcard(
                             front = front,
                             back = back,
                             random = random
                         )
-                    )
-                }) {
+                        }
+                        onSave(title, hint, explanation, cardData)
+                    }
+                ) {
                     Text(stringResource(R.string.save))
                 }
             })
@@ -95,8 +120,7 @@ fun CardEditorScreen(
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
-            // 1. The Type Selector
-//            CardTypeSelector(selectedType = selectedCardType, onTypeSelected = { selectedCardType = it })
+            CardTypeSelector(selectedType = selectedCardType, onTypeSelected = { selectedCardType = it })
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
@@ -117,40 +141,42 @@ fun CardEditorScreen(
                 HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.primaryContainer)
 
                 // 2. The Type-Specific Data
-
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    OutlinedTextField(
-                        value = front,
-                        onValueChange = { front = it },
-                        label = { Text(stringResource(R.string.front_prompt)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 3
+                when (selectedCardType) {
+                    CardType.FLASHCARD -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        OutlinedTextField(
+                            value = front,
+                            onValueChange = { front = it },
+                            label = { Text(stringResource(R.string.front_prompt)) },
+                            modifier = Modifier.fillMaxWidth(),
+                            minLines = 3
+                        )
+                        OutlinedTextField(
+                            value = back,
+                            onValueChange = { back = it },
+                            label = { Text(stringResource(R.string.back_answer)) },
+                            modifier = Modifier.fillMaxWidth(),
+                            minLines = 3
+                        )
+                        SettingToggleRow(
+                            title = stringResource(R.string.randomize_front_back),
+                            description = stringResource(R.string.randomize_description),
+                            checked = random,
+                            onCheckedChange = { random = it },
+                            enabled = true
+                        )
+                    }
+                    CardType.MULTIPLE_CHOICE -> MultipleChoiceForm(
+                        question = question,
+                        onQuestionChange = { question = it },
+                        correctAnswer = correctAnswer,
+                        onCorrectAnswerChange = { correctAnswer = it },
+                        distractors = distractors,
+                        onDistractorChange = { index, value -> distractors[index] = value },
+                        onAddDistractor = { distractors.add("") },
+                        onRemoveDistractor = { distractors.removeAt(it) }
                     )
-                    OutlinedTextField(
-                        value = back,
-                        onValueChange = { back = it },
-                        label = { Text(stringResource(R.string.back_answer)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 3
-                    )
-                    SettingToggleRow(
-                        title = stringResource(R.string.randomize_front_back),
-                        description = stringResource(R.string.randomize_description),
-                        checked = random,
-                        onCheckedChange = { random = it },
-                        enabled = true
-                    )
+                    else -> Unit
                 }
-
-//        when (selectedCardType) {
-//            CardType.FLASHCARD -> FlashcardForm()
-//            CardType.SENTENCE_BUILDER -> SentenceBuilderForm()
-//            CardType.NOTE -> NoteForm()
-//            CardType.MULTIPLE_CHOICE -> MultipleChoiceForm()
-//            CardType.BINARY_CHOICE -> BinaryChoiceForm()
-//            CardType.FILL_IN_THE_BLANK -> FillInTheBlankForm()
-//            CardType.MATCHING_PAIRS -> MatchingPairsForm()
-//        }
             }
 
             Spacer(modifier = Modifier.height(32.dp))

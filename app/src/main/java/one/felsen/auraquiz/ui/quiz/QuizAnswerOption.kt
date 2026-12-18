@@ -3,13 +3,10 @@ package one.felsen.auraquiz.ui.quiz
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -25,25 +22,6 @@ fun QuizAnswerOption(
     front: String,
     back: String,
 ) {
-    val appearance = LocalQuizAppearance.current
-
-    val containerColor = if (appearance.useGlassStyle) {
-        appearance.answerColor
-    } else {
-        MaterialTheme.colorScheme.surface
-    }
-
-    val contentColor = if (appearance.useGlassStyle) {
-        appearance.contentColor
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-    val borderColor = if (appearance.useGlassStyle) {
-        appearance.answerBorderColor
-    } else {
-        MaterialTheme.colorScheme.outlineVariant
-    }
-
     key(front, back) {
 
         // State to track if the card is flipped
@@ -63,8 +41,7 @@ fun QuizAnswerOption(
         // Determine if we are looking at the front or back (swaps at 90 degrees)
         val isFront = rotation <= 90f
 
-        Card(
-            onClick = { isFlipped = !isFlipped },
+        QuizStudyCard(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -73,14 +50,7 @@ fun QuizAnswerOption(
                     // Set camera distance to give a 3D perspective/depth effect
                     cameraDistance = 12f * density
                 },
-            colors = CardDefaults.cardColors(
-                containerColor = containerColor,
-                contentColor = contentColor,
-                disabledContainerColor = containerColor,
-                disabledContentColor = contentColor
-            ),
-            border = BorderStroke(1.5.dp, borderColor),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            onClick = { isFlipped = !isFlipped }
         ) {
             Row(
                 modifier = Modifier

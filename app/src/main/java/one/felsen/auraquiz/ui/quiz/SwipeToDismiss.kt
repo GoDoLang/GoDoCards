@@ -16,7 +16,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -79,7 +78,6 @@ fun SwipeToDismissContainer(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxSize()
-                .wrapContentHeight()
                 .pointerInput(enabled, thresholdPx, touchSlopPx) {
                     if (!enabled) return@pointerInput
 

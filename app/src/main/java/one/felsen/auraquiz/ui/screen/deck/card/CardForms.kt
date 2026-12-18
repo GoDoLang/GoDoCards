@@ -68,27 +68,32 @@ fun NoteForm() {
 
 // 4. MULTIPLE CHOICE
 @Composable
-fun MultipleChoiceForm() {
-    var question by remember { mutableStateOf("") }
-    var correctAnswer by remember { mutableStateOf("") }
-    val distractors = remember { mutableStateListOf<String>() }
-
+fun MultipleChoiceForm(
+    question: String,
+    onQuestionChange: (String) -> Unit,
+    correctAnswer: String,
+    onCorrectAnswerChange: (String) -> Unit,
+    distractors: List<String>,
+    onDistractorChange: (Int, String) -> Unit,
+    onAddDistractor: () -> Unit,
+    onRemoveDistractor: (Int) -> Unit
+) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
-            value = question, onValueChange = { question = it },
+            value = question, onValueChange = onQuestionChange,
             label = { Text(stringResource(R.string.question)) }, modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
-            value = correctAnswer, onValueChange = { correctAnswer = it },
+            value = correctAnswer, onValueChange = onCorrectAnswerChange,
             label = { Text(stringResource(R.string.correct_answer)) }, modifier = Modifier.fillMaxWidth()
         )
         HorizontalDivider()
         DynamicListEditor(
             listTitle = stringResource(R.string.wrong_answers),
             items = distractors,
-            onItemChange = { index, value -> distractors[index] = value },
-            onAddItem = { distractors.add("") },
-            onRemoveItem = { distractors.removeAt(it) }
+            onItemChange = onDistractorChange,
+            onAddItem = onAddDistractor,
+            onRemoveItem = onRemoveDistractor
         )
     }
 }
