@@ -1,0 +1,24 @@
+package one.felsen.auraquiz.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import one.felsen.auraquiz.data.card.CardRepository
+import one.felsen.auraquiz.data.card.DeckWithStats
+import one.felsen.auraquiz.ui.UiState
+import one.felsen.auraquiz.settings.SettingsRepository
+
+class DecksWithStatsViewModel(repository: CardRepository, settingsRepository: SettingsRepository) : ViewModel() {
+    val uiState: StateFlow<UiState<List<DeckWithStats>>> = repository.observeDecksWithStats(settingsRepository.getMaxNew())
+        .map<List<DeckWithStats>, UiState<List<DeckWithStats>>> { UiState.Success(it) }
+        .onStart { emit(UiState.Loading) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = UiState.Loading
+        )
+}
