@@ -1,4 +1,4 @@
-package one.felsen.auraquiz.lock
+package org.godolang.cards.lock
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import one.felsen.auraquiz.lock.ProcessManager
 import one.felsen.auraquiz.settings.SettingsRepository
 
 class BootReceiver : BroadcastReceiver() {

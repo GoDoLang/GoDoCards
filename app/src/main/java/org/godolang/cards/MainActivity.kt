@@ -1,4 +1,4 @@
-package one.felsen.auraquiz
+package org.godolang.cards
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,8 +9,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.coroutineScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import one.felsen.auraquiz.data.AppDatabase
+import one.felsen.auraquiz.lock.ProcessManager
 import one.felsen.auraquiz.settings.AppTheme
 import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.settings.SettingsViewModel
@@ -20,6 +24,16 @@ import one.felsen.auraquiz.ui.theme.AuraQuizTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        lifecycle.coroutineScope.launch {
+            val settingsRepository = SettingsRepository(applicationContext)
+            val isOnLockScreen = settingsRepository.isOnLockScreen().first()
+
+            if (isOnLockScreen) {
+                ProcessManager.checkPermissionAndStartService(applicationContext)
+            }
+        }
+
         enableEdgeToEdge()
 
         setContent {
