@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">GoDoCards app icon</title>
+  <desc id="desc">A bright stack of flashcards with a looping recall arrow and check mark on a deep indigo background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="105" y1="70" x2="930" y2="970" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#142B63"/>
+      <stop offset="0.55" stop-color="#293A91"/>
+      <stop offset="1" stop-color="#5638B8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(690 690 -690 690 512 330)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6578F5" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#6578F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="backCard" x1="210" y1="190" x2="820" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DE5DD"/>
+      <stop offset="1" stop-color="#39B9C8"/>
+    </linearGradient>
+    <linearGradient id="frontCard" x1="260" y1="220" x2="760" y2="835" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF1FF"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="375" y1="385" x2="660" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12BFAE"/>
+      <stop offset="1" stop-color="#078C9C"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="624" y1="405" x2="405" y2="670" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFBD59"/>
+      <stop offset="1" stop-color="#FF875B"/>
+    </linearGradient>
+    <filter id="shadow" x="105" y="105" width="830" height="850" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="24"/>
+      <feOffset dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadow" x="320" y="335" width="390" height="390" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- App tile -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="160" cy="170" r="5" fill="#DCE8FF" opacity=".48"/>
+  <circle cx="855" cy="220" r="7" fill="#DCE8FF" opacity=".35"/>
+  <circle cx="846" cy="820" r="5" fill="#DCE8FF" opacity=".4"/>
+  <circle cx="190" cy="800" r="4" fill="#DCE8FF" opacity=".3"/>
+
+  <!-- Offset card in the stack -->
+  <g filter="url(#shadow)">
+    <rect x="239" y="205" width="560" height="620" rx="66" fill="url(#backCard)" transform="rotate(8 519 515)"/>
+    <rect x="224" y="206" width="570" height="620" rx="66" fill="#A7B7FF" transform="rotate(-7 509 516)"/>
+    <!-- Main flashcard -->
+    <rect x="218" y="202" width="588" height="630" rx="70" fill="url(#frontCard)"/>
+  </g>
+
+  <!-- Card header detail -->
+  <rect x="286" y="270" width="110" height="18" rx="9" fill="#9AAAE0" opacity=".72"/>
+  <rect x="286" y="309" width="206" height="13" rx="6.5" fill="#C6D0EC"/>
+  <rect x="286" y="338" width="145" height="13" rx="6.5" fill="#D7DFF1"/>
+  <circle cx="730" cy="295" r="22" fill="#E4F8F4"/>
+  <path d="m720 295 7 7 14-16" fill="none" stroke="#0B9D8D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Spaced-recall loop -->
+  <g filter="url(#softShadow)">
+    <path d="M390 516c0-83 66-150 149-150 57 0 106 32 132 79" fill="none" stroke="url(#teal)" stroke-width="30" stroke-linecap="round"/>
+    <path d="m648 412 28 40-49 5" fill="none" stroke="#078F98" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M653 569c-22 65-83 111-155 111-84 0-152-68-152-152" fill="none" stroke="url(#orange)" stroke-width="30" stroke-linecap="round"/>
+    <path d="m346 561-1-49 43 23" fill="none" stroke="#F39848" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="518" cy="522" r="78" fill="#F6FAFF" stroke="#E0E9F8" stroke-width="8"/>
+    <path d="m480 523 26 27 53-59" fill="none" stroke="#174A83" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Small progress marks anchor the card -->
+  <rect x="385" y="748" width="78" height="12" rx="6" fill="#B5C4E5"/>
+  <rect x="473" y="748" width="78" height="12" rx="6" fill="#B5C4E5"/>
+  <rect x="561" y="748" width="78" height="12" rx="6" fill="#13B7A8"/>
+  <circle cx="698" cy="754" r="6" fill="#F5B65B"/>
+</svg>

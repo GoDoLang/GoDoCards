@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-83.72 -83.72 1191.44 1191.44">
+  <!-- Single-ink monochrome launcher artwork on a transparent canvas -->
+  <path fill="none" stroke="#000000" stroke-width="34" stroke-linejoin="round" d="M286 250Q298 212 338 217L733 274Q773 280 766 322L680 777Q672 817 633 811L300 765Q260 760 268 719Z"/>
+  <path fill="none" stroke="#000000" stroke-width="23" stroke-linecap="round" d="M356 303L535 328M346 350L470 368"/>
+  <path fill="none" stroke="#000000" stroke-width="34" stroke-linecap="round" d="M383 548C383 466 448 400 530 400C586 400 635 428 664 472"/>
+  <path fill="#000000" d="M645 444Q648 427 664 429L687 431Q703 433 704 449L707 500Q708 518 690 512L640 497Q623 492 635 476Z"/>
+  <path fill="none" stroke="#000000" stroke-width="34" stroke-linecap="round" d="M665 578C640 647 578 694 506 694C423 694 356 628 350 546"/>
+  <path fill="#000000" d="M350 576Q333 588 332 570L329 519Q328 501 346 507L396 526Q414 533 401 548Z"/>
+  <path fill="none" stroke="#000000" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" d="M461 548L498 584L570 506"/>
+  <path fill="none" stroke="#000000" stroke-width="19" stroke-linecap="round" d="M386 752H451M478 752H543M570 752H635"/>
+</svg>
