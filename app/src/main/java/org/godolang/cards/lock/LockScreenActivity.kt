@@ -61,7 +61,8 @@ class LockScreenActivity : ComponentActivity() {
         override fun onReceive(context: Context, intent: Intent) {
             Log.d("LockScreenActivity", "Received screen off event: ${intent.action}")
             if (intent.action == Intent.ACTION_SCREEN_OFF) {
-                finish()
+                // For testing purposes, the distruction of the activity on screen off is commented out. Let's see if errors occur. :)
+//                finish()
             }
         }
     }
