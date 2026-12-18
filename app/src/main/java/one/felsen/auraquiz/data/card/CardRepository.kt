@@ -1,7 +1,11 @@
 package one.felsen.auraquiz.data.card
 
 import android.os.Build
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -34,15 +38,11 @@ class CardRepository(
     suspend fun upsertAllCardData(cardData: List<CardDataEntity>): List<Long> = cardDao.upsertAllCardData(cardData)
     suspend fun upsertAllCardDataIfNewer(cardData: List<CardDataEntity>) = cardDao.upsertAllCardDataIfNewer(cardData)
 
-    suspend fun getNextCardToStudy(settingsMax: Int): CardWithData? {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun getNextCardToStudy(settingsMax: Int): Flow<CardWithData?> {
         val now = System.currentTimeMillis()
 
         // Try to get a due card from an active deck first
-        val dueCard = cardDao.getNextDueCard(currentTimestamp = now)
-        if (dueCard != null) {
-            return dueCard
-        }
-
         val fourAmTimestamp: Long = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             LocalDate.now()
                 .atTime(LocalTime.of(4, 0))
@@ -53,21 +53,16 @@ class CardRepository(
             now.minus(1.days.inWholeMilliseconds)
         }
 
-        val candidates = mutableListOf<CardWithData>()
-
-        val decks = cardDao.getAllDecks()
-        for ((id) in decks) {
-            val newlyStudiedToday = cardDao.getNewCardsStudiedCountSinceOnDeck(fourAmTimestamp, id)
-
-            if (newlyStudiedToday < settingsMax) {
-                // We are under the limit, fetch a fresh card
-                cardDao.getNextNewCard(id)?.let { candidates.add(it) }
-            }
+        val newCardFlow = cardDao.getAllDecks().flatMapLatest { decks ->
+            if (decks.isEmpty()) return@flatMapLatest flowOf(null)
+            combine(decks.map { deck ->
+                combine(
+                    cardDao.getNewCardsStudiedCountSinceOnDeck(fourAmTimestamp, deck.id),
+                    cardDao.getNextNewCard(deck.id)
+                ) { studied, card -> if (studied < settingsMax) card else null }
+            }) { candidates -> candidates.filterNotNull().minByOrNull { it.card.priority } }
         }
-
-        candidates.sortBy { it.card.priority }
-
-        return candidates.firstOrNull()
+        return combine(cardDao.getNextDueCard(now), newCardFlow) { dueCard, newCard -> dueCard ?: newCard }
     }
 
     suspend fun upsertCardData(cardDataEntity: CardDataEntity) = cardDao.upsertCardData(cardDataEntity)

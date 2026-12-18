@@ -2,21 +2,21 @@ package one.felsen.auraquiz.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 import one.felsen.auraquiz.data.card.CardDataEntity
 import one.felsen.auraquiz.data.card.CardRepository
 import one.felsen.auraquiz.data.card.CardWithData
 import one.felsen.auraquiz.data.card.ReviewLogEntity
 import one.felsen.auraquiz.settings.SettingsRepository
-import one.felsen.auraquiz.ui.UiState
 import one.felsen.auraquiz.ui.NoCardsAvailableException
+import one.felsen.auraquiz.ui.UiState
 import one.felsen.fsrskt.fsrs6.FsrsCalculator
 import one.felsen.fsrskt.fsrs6.FsrsRating
 import one.felsen.fsrskt.fsrs6.FsrsState
@@ -24,51 +24,33 @@ import one.felsen.fsrskt.helper.DateTimeHelper.elapsedDays
 import one.felsen.fsrskt.helper.DateTimeHelper.isSameDay
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class QuizViewModel(private val cardRepository: CardRepository, private val settingsRepository: SettingsRepository) :
     ViewModel() {
 
     private val _uiState = MutableStateFlow<UiState<CardWithData>>(UiState.Loading)
     val uiState: StateFlow<UiState<CardWithData>> = _uiState.asStateFlow()
 
-    private var updateJob: Job? = null
-
     init {
-        nextCard()
-        startUpdate()
-    }
-
-    private fun startUpdate(fast: Boolean = false) {
-        updateJob?.cancel()
-        updateJob = viewModelScope.launch {
-            if (fast) {
-                delay(5.seconds)
-            } else {
-                delay(20.seconds)
-            }
-            nextCard()
-        }
-    }
-
-    fun nextCard() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val nextCard = cardRepository.getNextCardToStudy(settingsMax = settingsRepository.getMaxNew().first())
-                if (nextCard != null) {
-                    _uiState.value = UiState.Success(nextCard)
-                    startUpdate(false)
-                } else {
-                    _uiState.value = UiState.Error(
-                        message = "",
-                        cause = NoCardsAvailableException()
-                    )
-                    startUpdate(true)
-                }
+                settingsRepository.getMaxNew()
+                    .flatMapLatest { maxNew -> cardRepository.getNextCardToStudy(settingsMax = maxNew) }
+                    .collect { nextCard ->
+                        if (nextCard != null) {
+                            _uiState.value = UiState.Success(nextCard)
+                        } else {
+                            _uiState.value = UiState.Error(
+                                message = "",
+                                cause = NoCardsAvailableException()
+                            )
+                        }
+                    }
             } catch (e: Exception) {
+                if (e is CancellationException) throw e
                 _uiState.value = UiState.Error(e.localizedMessage ?: "Unknown error occurred")
-                startUpdate(true)
             }
         }
     }
@@ -152,8 +134,6 @@ class QuizViewModel(private val cardRepository: CardRepository, private val sett
                     UiState.Error(e.localizedMessage ?: "Unknown error occurred while inserting review log")
                 return@launch
             }
-
-            nextCard()
         }
     }
 }

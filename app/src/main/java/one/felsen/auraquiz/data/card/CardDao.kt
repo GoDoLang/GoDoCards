@@ -125,7 +125,7 @@ interface CardDao {
         ORDER BY cd.dueDate ASC
         LIMIT 1
     """)
-    suspend fun getNextDueCard(currentTimestamp: Long): CardWithData?
+    fun getNextDueCard(currentTimestamp: Long): Flow<CardWithData?>
 
     @Query("""
         SELECT COUNT(*) FROM card_data 
@@ -139,7 +139,7 @@ interface CardDao {
         WHERE cd.creationTimestamp >= :startOfDayTimestamp
         AND c.deckId = :id
     """)
-    suspend fun getNewCardsStudiedCountSinceOnDeck(startOfDayTimestamp: Long, id: Uuid): Int
+    fun getNewCardsStudiedCountSinceOnDeck(startOfDayTimestamp: Long, id: Uuid): Flow<Int>
 
     // Use c.id to order by UUID (psuedo-random)
     @Transaction
@@ -151,13 +151,13 @@ interface CardDao {
         ORDER BY c.priority DESC, c.id
         LIMIT 1
     """)
-    suspend fun getNextNewCard(deckId: Uuid): CardWithData?
+    fun getNextNewCard(deckId: Uuid): Flow<CardWithData?>
 
     @Upsert
     suspend fun upsertCardData(cardDataEntity: CardDataEntity)
 
     @Query("SELECT * FROM decks")
-    suspend fun getAllDecks(): List<DeckEntity>
+    fun getAllDecks(): Flow<List<DeckEntity>>
 
     @Insert
     suspend fun insertReviewLogIgnore(reviewLog: ReviewLogEntity)
