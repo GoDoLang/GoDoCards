@@ -19,6 +19,7 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE id = :id")
     fun getCardById(id: Uuid): Flow<CardEntity?>
 
+    @Transaction
     @Query(
         """
             SELECT * FROM cards
@@ -26,7 +27,7 @@ interface CardDao {
             ORDER BY updatedTimestamp DESC
         """
     )
-    fun getCards(deckId: Uuid): Flow<List<CardEntity>>
+    fun getCardsWithData(deckId: Uuid): Flow<List<CardWithData>>
 
     @Query("""
         SELECT d.*,

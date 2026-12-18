@@ -11,7 +11,7 @@ class CardRepository(
     private val cardDao: CardDao
 ) {
 
-    fun getCards(deckId: Uuid): Flow<List<CardEntity>> = cardDao.getCards(deckId)
+    fun getCardsWithData(deckId: Uuid): Flow<List<CardWithData>> = cardDao.getCardsWithData(deckId)
     @OptIn(ExperimentalCoroutinesApi::class)
     fun observeDecksWithStats(maxNew: Flow<Int>): Flow<List<DeckWithStats>> = maxNew.flatMapLatest { limit ->
         val now = System.currentTimeMillis()

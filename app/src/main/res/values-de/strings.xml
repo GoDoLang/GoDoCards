@@ -125,4 +125,16 @@
     <string name="deck_due_count_info">Fällige Karten</string>
     <string name="deck_new_count_info">Neue Karten</string>
     <string name="deck_remaining_count_info">Heute noch verfügbare neue Karten bis zum Tageslimit dieses Stapels</string>
+    <string name="sort_cards">Karten sortieren</string>
+    <string name="sort_title">Titel</string>
+    <string name="sort_due_date">Fälligkeitsdatum</string>
+    <string name="sort_priority">Priorität</string>
+    <string name="sort_last_reviewed">Zuletzt wiederholt</string>
+    <string name="sort_created">Hinzugefügt</string>
+    <string name="card_due_status">Fällig</string>
+    <string name="card_due_at">Fällig %1$s</string>
+    <string name="card_priority">Priorität %1$d</string>
+    <string name="search_cards">Karten suchen</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="no_cards_match_search">Keine passenden Karten gefunden.</string>
 </resources>

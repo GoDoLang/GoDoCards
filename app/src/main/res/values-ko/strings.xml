@@ -125,4 +125,16 @@
     <string name="deck_due_count_info">복습할 카드</string>
     <string name="deck_new_count_info">새 카드</string>
     <string name="deck_remaining_count_info">덱별 일일 한도 내에서 오늘 학습할 수 있는 남은 새 카드</string>
+    <string name="sort_cards">카드 정렬</string>
+    <string name="sort_title">제목</string>
+    <string name="sort_due_date">복습 예정일</string>
+    <string name="sort_priority">우선순위</string>
+    <string name="sort_last_reviewed">마지막 복습</string>
+    <string name="sort_created">추가한 날짜</string>
+    <string name="card_due_status">복습 필요</string>
+    <string name="card_due_at">복습 예정 %1$s</string>
+    <string name="card_priority">우선순위 %1$d</string>
+    <string name="search_cards">카드 검색</string>
+    <string name="clear_search">검색 지우기</string>
+    <string name="no_cards_match_search">검색 결과가 없습니다.</string>
 </resources>

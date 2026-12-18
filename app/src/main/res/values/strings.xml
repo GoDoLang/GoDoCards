@@ -124,4 +124,16 @@
     <string name="deck_due_count_info">Due cards</string>
     <string name="deck_new_count_info">New cards</string>
     <string name="deck_remaining_count_info">New cards still available today, up to the daily limit for this deck</string>
+    <string name="sort_cards">Sort cards</string>
+    <string name="sort_title">Title</string>
+    <string name="sort_due_date">Due date</string>
+    <string name="sort_priority">Priority</string>
+    <string name="sort_last_reviewed">Last reviewed</string>
+    <string name="sort_created">Date added</string>
+    <string name="card_due_status">Due</string>
+    <string name="card_due_at">Due %1$s</string>
+    <string name="card_priority">Priority %1$d</string>
+    <string name="search_cards">Search cards</string>
+    <string name="clear_search">Clear search</string>
+    <string name="no_cards_match_search">No cards match your search.</string>
 </resources>
