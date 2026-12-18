@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "one.felsen.auraquiz"
+    namespace = "org.godolang.cards"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "one.felsen.auraquiz"
+        applicationId = "org.godolang.cards"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
