@@ -137,4 +137,6 @@
     <string name="search_cards">카드 검색</string>
     <string name="clear_search">검색 지우기</string>
     <string name="no_cards_match_search">검색 결과가 없습니다.</string>
+    <string name="flashcard_type">플래시 카드</string>
+    <string name="multiple_choice_type">객관식</string>
 </resources>

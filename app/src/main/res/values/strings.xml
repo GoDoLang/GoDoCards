@@ -136,4 +136,6 @@
     <string name="search_cards">Search cards</string>
     <string name="clear_search">Clear search</string>
     <string name="no_cards_match_search">No cards match your search.</string>
+    <string name="flashcard_type">Flashcard</string>
+    <string name="multiple_choice_type">Multiple choice</string>
 </resources>
