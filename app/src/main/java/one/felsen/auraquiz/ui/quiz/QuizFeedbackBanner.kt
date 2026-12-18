@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -35,12 +38,12 @@ fun QuizFeedbackBanner(
             isSolved -> Triple(
                 QuizCorrectContainer,
                 QuizCorrect,
-                "Correct! Well done."
+                stringResource(R.string.correct_feedback)
             )
             else -> Triple(
                 QuizIncorrectContainer,
                 QuizIncorrect,
-                "Not quite. Try another answer."
+                stringResource(R.string.incorrect_feedback)
             )
         }
 

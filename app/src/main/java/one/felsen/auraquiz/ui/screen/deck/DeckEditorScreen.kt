@@ -31,6 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -51,7 +53,7 @@ fun DeckEditorScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val title = if (isEditMode) "Edit Deck" else "Create Deck"
+    val title = stringResource(if (isEditMode) R.string.edit_deck else R.string.create_deck)
 
     Scaffold(
         topBar = {
@@ -61,14 +63,14 @@ fun DeckEditorScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Cancel"
+                            contentDescription = stringResource(R.string.cancel)
                         )
                     }
                 },
                 actions = {
                     if (isEditMode) {
                         IconButton(onClick = onDelete) {
-                            Icon(Icons.Default.Delete, contentDescription = "Delete Card", tint = MaterialTheme.colorScheme.error)
+                            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete_card), tint = MaterialTheme.colorScheme.error)
                         }
                     }
                     IconButton(
@@ -84,7 +86,7 @@ fun DeckEditorScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Check,
-                            contentDescription = if (isEditMode) "Save changes" else "Create deck"
+                            contentDescription = stringResource(if (isEditMode) R.string.save_changes else R.string.create_deck)
                         )
                     }
                 }
@@ -125,7 +127,7 @@ private fun DeckEditorContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Deck Details",
+            text = stringResource(R.string.deck_details),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -134,8 +136,8 @@ private fun DeckEditorContent(
             value = name,
             onValueChange = onNameChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Name") },
-            placeholder = { Text("e.g. Biology 101") },
+            label = { Text(stringResource(R.string.name)) },
+            placeholder = { Text(stringResource(R.string.deck_name_example)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
         )
@@ -146,28 +148,31 @@ private fun DeckEditorContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 120.dp),
-            label = { Text("Description") },
-            placeholder = { Text("What is this deck about?") }
+            label = { Text(stringResource(R.string.description)) },
+            placeholder = { Text(stringResource(R.string.deck_description_hint)) }
         )
 
         OutlinedTextField(
             value = authors,
             onValueChange = onAuthorsChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Author(s)") },
-            placeholder = { Text("e.g. Jane Doe, John Smith") },
+            label = { Text(stringResource(R.string.authors)) },
+            placeholder = { Text(stringResource(R.string.authors_example)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
         )
 
-        if (creationDateMillis != null) {
-            Text("Creation Date: ${creationDateMillis.toPrettyDate()}")
-        }
+        Text(
+            if (creationDateMillis != null) {
+                stringResource(R.string.creation_date, creationDateMillis.toPrettyDate())
+            } else {
+                stringResource(R.string.not_set)
+            }
+        )
     }
 }
 
-private fun Long?.toPrettyDate(): String {
-    if (this == null) return "Not set"
+private fun Long.toPrettyDate(): String {
     val formatter = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
     return formatter.format(Date(this))
 }

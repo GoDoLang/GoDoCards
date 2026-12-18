@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -63,12 +66,12 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
         importDecksViewModel.loadFile(context = context)
     }
 
-    SettingsPlane(title = "Import", onBack = onBack, actions = {
+    SettingsPlane(title = stringResource(R.string.import_decks), onBack = onBack, actions = {
         IconButton(onClick = {
             importDecksViewModel.import(selectedStrategy, importUserData)
         }, enabled = true) {
             Icon(
-                painter = rememberVectorPainter(Icons.Default.Check), contentDescription = "Add"
+                painter = rememberVectorPainter(Icons.Default.Check), contentDescription = stringResource(R.string.add)
             )
         }
     }) {
@@ -86,7 +89,7 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                 when (val data = state.data) {
                     is ImportDecksState.COMPLETED -> {
                         InfoDialog(
-                            message = "Import completed successfully.",
+                            message = stringResource(R.string.import_success),
                             onDismissRequest = { onBack() }
                         )
                     }
@@ -106,10 +109,10 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                 onExpandedChange = { expanded = !expanded }
                             ) {
                                 OutlinedTextField(
-                                    value = selectedStrategy.title,
+                                    value = stringResource(selectedStrategy.titleResId),
                                     onValueChange = {},
                                     readOnly = true,
-                                    label = { Text("Conflict Strategy") },
+                                    label = { Text(stringResource(R.string.conflict_strategy)) },
                                     trailingIcon = {
                                         ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                                     },
@@ -123,7 +126,7 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                 ) {
                                     ConflictStrategy.entries.forEach { strategy ->
                                         DropdownMenuItem(
-                                            text = { Text(strategy.title) },
+                                    text = { Text(stringResource(strategy.titleResId)) },
                                             onClick = {
                                                 selectedStrategy = strategy
                                                 expanded = false
@@ -139,7 +142,7 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
-                                    text = selectedStrategy.description,
+                                    text = stringResource(selectedStrategy.descriptionResId),
                                     style = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier.padding(16.dp)
                                 )
@@ -158,7 +161,7 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Import user data",
+                                    text = stringResource(R.string.import_user_data),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             }
@@ -168,7 +171,7 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                                 Text(
-                                    text = "Decks to Import",
+                                    text = stringResource(R.string.decks_to_import),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 ListComponent(
@@ -184,12 +187,12 @@ fun DecksImportScreen(onBack: () -> Unit, uri: Uri, deckRepository: DeckReposito
                                             style = MaterialTheme.typography.titleMedium
                                         )
                                         Text(
-                                            text = deck.description ?: "unknown",
+                                            text = deck.description ?: stringResource(R.string.unknown),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         Text(
-                                            text = deck.authors ?: "unknown",
+                                            text = deck.authors ?: stringResource(R.string.unknown),
                                             style = MaterialTheme.typography.labelMedium,
                                             color = MaterialTheme.colorScheme.primary
                                         )

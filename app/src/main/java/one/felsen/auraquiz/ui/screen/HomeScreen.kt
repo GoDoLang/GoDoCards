@@ -39,13 +39,13 @@ fun HomeScreen(
                     IconButton(onClick = onOpenDecks) {
                         Icon(
                             imageVector = Icons.Filled.DoorFront,
-                            contentDescription = "Deck"
+                            contentDescription = stringResource(R.string.deck)
                         )
                     }
                     IconButton(onClick = onOpenSettings) {
                         Icon(
                             imageVector = Icons.Filled.Settings,
-                            contentDescription = "Settings"
+                            contentDescription = stringResource(R.string.settings)
                         )
                     }
                 }

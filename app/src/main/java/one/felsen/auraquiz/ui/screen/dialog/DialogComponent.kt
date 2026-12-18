@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.dialog
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +38,7 @@ fun DialogComponent(
         confirmButton = {
             if (canBeDismissed) {
                 TextButton(onClick = onDismissRequest) {
-                    Text("Dismiss")
+                    Text(stringResource(R.string.dismiss))
                 }
             }
         }

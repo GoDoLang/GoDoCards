@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.settings
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
@@ -22,7 +25,7 @@ fun SettingsPlane(
             TopAppBar(
                 title = { Text(title) }, navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = actions

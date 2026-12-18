@@ -1,16 +1,16 @@
 package one.felsen.auraquiz.viewmodel
 
-enum class ConflictStrategy(val title: String, val description: String) {
+enum class ConflictStrategy(val titleResId: Int, val descriptionResId: Int) {
     MERGE(
-        title = "Merge",
-        description = "Merges data based on the update timestamp. The newest edit wins."
+        titleResId = one.felsen.auraquiz.R.string.merge,
+        descriptionResId = one.felsen.auraquiz.R.string.merge_description
     ),
     PREFER_IMPORTED(
-        title = "Prefer Imported",
-        description = "Keeps all changes from the imported file and overwrites local conflicts."
+        titleResId = one.felsen.auraquiz.R.string.prefer_imported,
+        descriptionResId = one.felsen.auraquiz.R.string.prefer_imported_description
     ),
     PREFER_LOCAL(
-        title = "Prefer Local",
-        description = "Keeps all local changes and ignores conflicting data from the imported file."
+        titleResId = one.felsen.auraquiz.R.string.prefer_local,
+        descriptionResId = one.felsen.auraquiz.R.string.prefer_local_description
     )
 }

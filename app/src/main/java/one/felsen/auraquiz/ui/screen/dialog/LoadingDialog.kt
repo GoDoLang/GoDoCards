@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.dialog
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -12,7 +15,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun LoadingDialog(
-    message: String? = "Please wait...",
+    message: String? = stringResource(R.string.please_wait),
     onDismissRequest: () -> Unit = {}
 ) {
     DialogComponent(canBeDismissed = false, onDismissRequest = onDismissRequest) {

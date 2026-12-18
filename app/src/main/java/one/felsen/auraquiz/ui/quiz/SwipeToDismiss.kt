@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -180,7 +183,7 @@ fun SwipeDismissHint(
         }
     ) {
         Text(
-            text = "Swipe to exit",
+            text = stringResource(R.string.swipe_to_exit),
             style = MaterialTheme.typography.labelLarge,
             color = color,
             textAlign = TextAlign.Center,

@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
@@ -103,7 +106,7 @@ fun QuizScreen(
                             modifier = Modifier.fillMaxSize()
                         ) {
                             Text(
-                                text = "Please wait...",
+                                text = stringResource(R.string.please_wait),
                                 style = MaterialTheme.typography.bodyLarge,
                                 textAlign = TextAlign.Center,
                             )
@@ -128,8 +131,8 @@ fun QuizScreen(
                                 )
                             } else {
                                 QuizAnswerOption(
-                                    front = "Currently unsupported card type",
-                                    back = "Please check back later",
+                                    front = stringResource(R.string.unsupported_card_type),
+                                    back = stringResource(R.string.check_back_later),
                                 )
                             }
                         }
@@ -141,7 +144,7 @@ fun QuizScreen(
                             val haptic = LocalHapticFeedback.current
 
                             RatingButton(
-                                text = "Again",
+                                text = stringResource(R.string.again),
                                 icon = Icons.Default.Refresh,
                                 brush = Brush.horizontalGradient(
                                     colors = listOf(Color(0xFF475569), Color(0xFF334155))
@@ -154,7 +157,7 @@ fun QuizScreen(
                                 }
                             )
                             RatingButton(
-                                text = "Hard",
+                                text = stringResource(R.string.hard),
                                 icon = Icons.Default.Warning,
                                 brush = Brush.horizontalGradient(
                                     colors = listOf(Color(0xFFF97316), Color(0xFFEA580C))
@@ -167,7 +170,7 @@ fun QuizScreen(
                                 }
                             )
                             RatingButton(
-                                text = "Good",
+                                text = stringResource(R.string.good),
                                 icon = Icons.Default.ThumbUp,
                                 brush = Brush.horizontalGradient(
                                     colors = listOf(Color(0xFF3B82F6), Color(0xFF1D4ED8))
@@ -180,7 +183,7 @@ fun QuizScreen(
                                 }
                             )
                             RatingButton(
-                                text = "Easy",
+                                text = stringResource(R.string.easy),
                                 icon = Icons.Default.Star,
                                 brush = Brush.horizontalGradient(
                                     colors = listOf(Color(0xFF10B981), Color(0xFF047857))

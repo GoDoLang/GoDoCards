@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,10 +57,10 @@ fun DeckScreen(
 
 
     SettingsPlane(
-        title = "Deck", onBack = onBack,
+        title = stringResource(R.string.deck), onBack = onBack,
         actions = {
             IconButton(onClick = { onEditDeckClick() }) {
-                Icon(Icons.Filled.Edit, contentDescription = "Edit Deck")
+                Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit_deck_short))
             }
         },
 
@@ -73,7 +76,7 @@ fun DeckScreen(
             ) {
                 Icon(
                     painter = rememberVectorPainter(Icons.Filled.Add),
-                    contentDescription = "Add"
+                    contentDescription = stringResource(R.string.add)
                 )
             }
         }) {
@@ -100,14 +103,14 @@ fun DeckScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Center
                             ) {
-                                Text("No Cards Yet")
+                                Text(stringResource(R.string.no_cards_yet))
                             }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Center
                             ) {
                                 Text(
-                                    text = "Get Started by creating or importing a card",
+                                    text = stringResource(R.string.start_by_adding_card),
                                 )
                             }
                         }

@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -73,7 +76,7 @@ fun QuizMetadataChips(hint: String? = null, explanation: String? = null, isNew: 
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Help,
-                    contentDescription = "Show explanation",
+                    contentDescription = stringResource(R.string.show_explanation),
                     tint = if (appearance.useGlassStyle) {
                         appearance.contentColor
                     } else {

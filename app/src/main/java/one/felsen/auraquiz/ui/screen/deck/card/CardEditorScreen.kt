@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck.card
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -56,16 +59,16 @@ fun CardEditorScreen(
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(title = { Text(if (isEditing) "Edit Card" else "New Card") }, navigationIcon = {
+            CenterAlignedTopAppBar(title = { Text(if (isEditing) stringResource(R.string.edit_card) else stringResource(R.string.new_card)) }, navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             }, actions = {
                 if (isEditing) {
                     IconButton(onClick = onDelete) {
                         Icon(
                             Icons.Default.Delete,
-                            contentDescription = "Delete Card",
+                            contentDescription = stringResource(R.string.delete_card),
                             tint = MaterialTheme.colorScheme.error
                         )
                     }
@@ -79,7 +82,7 @@ fun CardEditorScreen(
                         )
                     )
                 }) {
-                    Text("Save")
+                    Text(stringResource(R.string.save))
                 }
             })
         }) { paddingValues ->
@@ -119,20 +122,20 @@ fun CardEditorScreen(
                     OutlinedTextField(
                         value = front,
                         onValueChange = { front = it },
-                        label = { Text("Front (Prompt)") },
+                        label = { Text(stringResource(R.string.front_prompt)) },
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 3
                     )
                     OutlinedTextField(
                         value = back,
                         onValueChange = { back = it },
-                        label = { Text("Back (Answer)") },
+                        label = { Text(stringResource(R.string.back_answer)) },
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 3
                     )
                     SettingToggleRow(
-                        title = "Randomize Front and Back",
-                        description = "Shuffle the front and back of the card when displaying it.",
+                        title = stringResource(R.string.randomize_front_back),
+                        description = stringResource(R.string.randomize_description),
                         checked = random,
                         onCheckedChange = { random = it },
                         enabled = true

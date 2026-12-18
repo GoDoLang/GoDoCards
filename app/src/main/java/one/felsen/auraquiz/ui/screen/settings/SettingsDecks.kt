@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.settings
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -78,14 +81,14 @@ fun SettingsDecks(
 
     val items = listOf(
         Icons.Filled.Add to "Create",
-        Icons.Filled.Upload to "Import",
-        Icons.Filled.Download to "Export"
+        Icons.Filled.Upload to stringResource(R.string.import_decks),
+        Icons.Filled.Download to stringResource(R.string.export_decks)
     )
 
     var showUploadDialog by remember { mutableStateOf(false) }
 
     SettingsPlane(
-        title = "Decks", onBack = onBack, floatingActionButton = {
+        title = stringResource(R.string.decks), onBack = onBack, floatingActionButton = {
             FloatingActionButtonMenu(
                 expanded = fabMenuExpanded, button = {
                     ToggleFloatingActionButton(
@@ -111,8 +114,8 @@ fun SettingsDecks(
 
                             when (item.second) {
                                 "Create" -> onSelectCreate()
-                                "Import" -> showUploadDialog = true
-                                "Export" -> onSelectExport()
+                                stringResource(R.string.import_decks) -> showUploadDialog = true
+                                stringResource(R.string.export_decks) -> onSelectExport()
                             }
                         },
                         icon = { Icon(item.first, contentDescription = null) },
@@ -146,13 +149,13 @@ fun SettingsDecks(
                             Row(
                                 modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center
                             ) {
-                                Text("No Decks Yet")
+                                Text(stringResource(R.string.no_decks_yet))
                             }
                             Row(
                                 modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center
                             ) {
                                 Text(
-                                    text = "Get Started by creating or importing a deck"
+                                    text = stringResource(R.string.start_by_adding_deck)
                                 )
                             }
                         }
@@ -231,12 +234,12 @@ fun SettingsDecks(
             ) {
                 Icon(
                     imageVector = Icons.Default.Upload,
-                    contentDescription = "Import",
+                    contentDescription = stringResource(R.string.import_decks),
                     modifier = Modifier.size(48.dp)
                 )
 
                 Text(
-                    text = "Import",
+                    text = stringResource(R.string.import_decks),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
@@ -250,7 +253,7 @@ fun SettingsDecks(
                         onClick = { filePickerLauncher.launch(listOf("application/json").toTypedArray()) },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Select File")
+                        Text(stringResource(R.string.select_file))
                     }
                 }
             }

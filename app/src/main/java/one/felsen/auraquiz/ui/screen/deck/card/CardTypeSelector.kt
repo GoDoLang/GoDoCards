@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck.card
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,7 +34,7 @@ fun CardTypeSelector(
             value = selectedType.name.replace("_", " "),
             onValueChange = {},
             readOnly = true,
-            label = { Text("Card Type") },
+            label = { Text(stringResource(R.string.card_type)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
             modifier = Modifier

@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,10 +67,10 @@ fun DeckExportScreen(onBack: () -> Unit, deckRepository: DeckRepository, cardRep
         }
     }
 
-    SettingsPlane(title = "Export", onBack = onBack, actions = {
+    SettingsPlane(title = stringResource(R.string.export_decks), onBack = onBack, actions = {
         IconButton(onClick = { showExportDialog = true }, enabled = selectedItems.isNotEmpty()) {
             Icon(
-                painter = rememberVectorPainter(Icons.Default.Check), contentDescription = "Add"
+                painter = rememberVectorPainter(Icons.Default.Check), contentDescription = stringResource(R.string.add)
             )
         }
     }) {
@@ -115,7 +118,7 @@ fun DeckExportScreen(onBack: () -> Unit, deckRepository: DeckRepository, cardRep
                         is UiState.Success -> {
                             if (eState.data) {
                                 InfoDialog(
-                                    message = "Export successful",
+                                    message = stringResource(R.string.export_success),
                                     onDismissRequest = {
                                         onBack()
                                     }
@@ -125,12 +128,12 @@ fun DeckExportScreen(onBack: () -> Unit, deckRepository: DeckRepository, cardRep
                                 DialogComponent(onDismissRequest = { showExportDialog = false }) {
                                     Icon(
                                         imageVector = Icons.Default.Download,
-                                        contentDescription = "Export",
+                                        contentDescription = stringResource(R.string.export_decks),
                                         modifier = Modifier.size(48.dp)
                                     )
 
                                     Text(
-                                        text = "Export",
+                                        text = stringResource(R.string.export_decks),
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         textAlign = TextAlign.Center
@@ -145,7 +148,7 @@ fun DeckExportScreen(onBack: () -> Unit, deckRepository: DeckRepository, cardRep
                                             .fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween) {
                                         Text(
-                                            text = "Export User Data",
+                                            text = stringResource(R.string.export_user_data),
                                             style = MaterialTheme.typography.bodyLarge,
                                             modifier = Modifier.weight(1f)
                                         )
@@ -165,7 +168,7 @@ fun DeckExportScreen(onBack: () -> Unit, deckRepository: DeckRepository, cardRep
                                                 containerColor = MaterialTheme.colorScheme.error
                                             )
                                         ) {
-                                            Text("Export")
+                                            Text(stringResource(R.string.export_decks))
                                         }
                                     }
                                 }

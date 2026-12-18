@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.settings.components
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.foundation.layout.Column
@@ -58,9 +61,9 @@ fun AboutBottomSheet(onDismiss: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(4.dp))
-            Text("Made with <3 by felsen.one")
+            Text(stringResource(R.string.made_by))
             Spacer(Modifier.height(4.dp))
-            Text("Open-source on GitHub")
+            Text(stringResource(R.string.open_source_github))
             Spacer(Modifier.height(24.dp))
         }
     }

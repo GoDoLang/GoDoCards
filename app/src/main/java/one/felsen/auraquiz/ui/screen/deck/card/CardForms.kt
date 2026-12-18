@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck.card
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,11 +22,11 @@ fun FlashcardForm() {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = front, onValueChange = { front = it },
-            label = { Text("Front (Prompt)") }, modifier = Modifier.fillMaxWidth(), minLines = 3
+            label = { Text(stringResource(R.string.front_prompt)) }, modifier = Modifier.fillMaxWidth(), minLines = 3
         )
         OutlinedTextField(
             value = back, onValueChange = { back = it },
-            label = { Text("Back (Answer)") }, modifier = Modifier.fillMaxWidth(), minLines = 3
+            label = { Text(stringResource(R.string.back_answer)) }, modifier = Modifier.fillMaxWidth(), minLines = 3
         )
     }
 }
@@ -36,7 +39,7 @@ fun SentenceBuilderForm() {
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         DynamicListEditor(
-            listTitle = "Correct Sequence (In Order)",
+            listTitle = stringResource(R.string.correct_sequence),
             items = sequence,
             onItemChange = { index, value -> sequence[index] = value },
             onAddItem = { sequence.add("") },
@@ -44,7 +47,7 @@ fun SentenceBuilderForm() {
         )
         HorizontalDivider()
         DynamicListEditor(
-            listTitle = "Extra Distractor Words (Optional)",
+            listTitle = stringResource(R.string.extra_distractors),
             items = distractors,
             onItemChange = { index, value -> distractors[index] = value },
             onAddItem = { distractors.add("") },
@@ -59,7 +62,7 @@ fun NoteForm() {
     var body by remember { mutableStateOf("") }
     OutlinedTextField(
         value = body, onValueChange = { body = it },
-        label = { Text("Note Content") }, modifier = Modifier.fillMaxWidth(), minLines = 5
+        label = { Text(stringResource(R.string.note_content)) }, modifier = Modifier.fillMaxWidth(), minLines = 5
     )
 }
 
@@ -73,15 +76,15 @@ fun MultipleChoiceForm() {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = question, onValueChange = { question = it },
-            label = { Text("Question") }, modifier = Modifier.fillMaxWidth()
+            label = { Text(stringResource(R.string.question)) }, modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = correctAnswer, onValueChange = { correctAnswer = it },
-            label = { Text("Correct Answer") }, modifier = Modifier.fillMaxWidth()
+            label = { Text(stringResource(R.string.correct_answer)) }, modifier = Modifier.fillMaxWidth()
         )
         HorizontalDivider()
         DynamicListEditor(
-            listTitle = "Specific Wrong Answers",
+            listTitle = stringResource(R.string.wrong_answers),
             items = distractors,
             onItemChange = { index, value -> distractors[index] = value },
             onAddItem = { distractors.add("") },
@@ -99,14 +102,14 @@ fun BinaryChoiceForm() {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = statement, onValueChange = { statement = it },
-            label = { Text("Statement") }, modifier = Modifier.fillMaxWidth(), minLines = 2
+            label = { Text(stringResource(R.string.statement)) }, modifier = Modifier.fillMaxWidth(), minLines = 2
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Is this statement true?", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.is_statement_true), style = MaterialTheme.typography.bodyLarge)
             Switch(checked = isTrue, onCheckedChange = { isTrue = it })
         }
     }
@@ -122,16 +125,16 @@ fun FillInTheBlankForm() {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = template, onValueChange = { template = it },
-            label = { Text("Sentence Template (Use '___' for blank)") },
+            label = { Text(stringResource(R.string.sentence_template)) },
             modifier = Modifier.fillMaxWidth(), minLines = 2
         )
         OutlinedTextField(
             value = correctAnswer, onValueChange = { correctAnswer = it },
-            label = { Text("Correct Word") }, modifier = Modifier.fillMaxWidth()
+            label = { Text(stringResource(R.string.correct_word)) }, modifier = Modifier.fillMaxWidth()
         )
         HorizontalDivider()
         DynamicListEditor(
-            listTitle = "Wrong Word Chips (Optional)",
+            listTitle = stringResource(R.string.wrong_word_options),
             items = distractors,
             onItemChange = { index, value -> distractors[index] = value },
             onAddItem = { distractors.add("") },

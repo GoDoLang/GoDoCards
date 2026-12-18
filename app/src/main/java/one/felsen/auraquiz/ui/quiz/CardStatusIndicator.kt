@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,27 +27,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 enum class CardState(
-    val label: String,
+    val labelResId: Int,
     val color: Color,
     val emoji: String
 ) {
     NEW(
-        label = "New",
+        labelResId = R.string.new_status,
         color = Color(0xFF2196F3), // Blue
         emoji = "✨"
     ),
     LEARNING(
-        label = "Learning",
+        labelResId = R.string.learning_status,
         color = Color(0xFFFF9800), // Orange
         emoji = "\uD83D\uDCD6"
     ),
     RELEARNING(
-        label = "Relearning",
+        labelResId = R.string.relearning_status,
         color = Color(0xFFF44336), // Red
         emoji = "🔄"
     ),
     REVIEW(
-        label = "Review",
+        labelResId = R.string.review_status,
         color = Color(0xFF4CAF50), // Green
         emoji = "🧠"
     )
@@ -82,7 +85,7 @@ fun CardStatusIndicator(
             )
             AnimatedVisibility(isCollapsed) {
                 Text(
-                    text = state.label,
+                    text = stringResource(state.labelResId),
                     color = state.color,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,

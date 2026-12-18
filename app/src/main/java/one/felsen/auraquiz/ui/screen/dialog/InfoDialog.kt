@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.dialog
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -19,7 +22,7 @@ fun InfoDialog(
     DialogComponent(onDismissRequest = onDismissRequest) {
         Icon(
             imageVector = Icons.Default.Info,
-            contentDescription = "Info",
+            contentDescription = stringResource(R.string.info),
             modifier = Modifier.size(48.dp)
         )
         Text(

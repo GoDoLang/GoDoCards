@@ -11,9 +11,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import one.felsen.auraquiz.settings.AppTheme
+import one.felsen.auraquiz.R
 import one.felsen.auraquiz.settings.SettingsViewModel
 import one.felsen.auraquiz.ui.screen.Screen
 import one.felsen.auraquiz.ui.screen.SettingsDecks
@@ -35,34 +37,34 @@ fun SettingsScreen(
 
     var showAboutSheet by remember { mutableStateOf(false) }
 
-    SettingsPlane(title = "Settings", onBack = onBack) {
-        SettingCategoryTitle("Content")
+    SettingsPlane(title = stringResource(R.string.settings), onBack = onBack) {
+        SettingCategoryTitle(stringResource(R.string.content))
         SettingCategoryRow(
-            title = "Decks",
-            description = "Setup the decks",
+            title = stringResource(R.string.decks),
+            description = stringResource(R.string.setup_decks),
             onClick = { onCategorySelect(SettingsDecks) }
         )
         SettingCategoryRow(
-            title = "Synchronization",
-            description = "Unavailable",
+            title = stringResource(R.string.synchronization),
+            description = stringResource(R.string.unavailable),
             onClick = { onCategorySelect(SettingsSynchronization) }
         )
 
         SettingCategoryRow(
-            title = "Scheduler",
-            description = "Setup how the scheduler works",
+            title = stringResource(R.string.scheduler),
+            description = stringResource(R.string.setup_scheduler),
             onClick = { onCategorySelect(SettingsSchedulerScreen) }
         )
 
 
         HorizontalDivider()
 
-        SettingCategoryTitle("General")
+        SettingCategoryTitle(stringResource(R.string.general))
 
         val appTheme by settingsViewModel.appTheme.collectAsStateWithLifecycle(null)
 
         SettingSingleChoiceRow(
-            title = "Appearance",
+            title = stringResource(R.string.appearance),
             options = AppTheme.entries,
             selected = appTheme,
             labelFor = { it.label },
@@ -72,8 +74,8 @@ fun SettingsScreen(
         val dynamicColor by settingsViewModel.dynamicColor.collectAsStateWithLifecycle(false)
 
         SettingToggleRow(
-            title = "Dynamic Colors",
-            description = "Enable dynamic colors",
+            title = stringResource(R.string.dynamic_colors),
+            description = stringResource(R.string.enable_dynamic_colors),
             checked = dynamicColor,
             onCheckedChange = { settingsViewModel.setDynamicColor(it) },
             enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -83,8 +85,8 @@ fun SettingsScreen(
         val context = LocalContext.current
 
         SettingToggleRow(
-            title = "Show on lockscreen",
-            description = "Shows the quiz on the lockscreen",
+            title = stringResource(R.string.show_on_lockscreen),
+            description = stringResource(R.string.show_quiz_on_lockscreen),
             checked = isOnLockscreen && Settings.canDrawOverlays(context),
             onCheckedChange = {
                 if (!Settings.canDrawOverlays(context)) {
@@ -101,7 +103,7 @@ fun SettingsScreen(
         )
 
         SettingCategoryRow(
-            title = "About",
+            title = stringResource(R.string.about),
             onClick = { showAboutSheet = true }
         )
 

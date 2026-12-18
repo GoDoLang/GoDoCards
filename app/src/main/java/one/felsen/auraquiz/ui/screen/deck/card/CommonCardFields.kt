@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.deck.card
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -20,17 +23,17 @@ fun CommonCardFields(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = title, onValueChange = onTitleChange,
-            label = { Text("Card Title (Required)") },
+            label = { Text(stringResource(R.string.card_title_required)) },
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = hint, onValueChange = onHintChange,
-            label = { Text("Hint (Optional)") },
+            label = { Text(stringResource(R.string.hint_optional)) },
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = explanation, onValueChange = onExplanationChange,
-            label = { Text("Explanation (Optional)") },
+            label = { Text(stringResource(R.string.explanation_optional)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2
         )
@@ -62,7 +65,7 @@ fun DynamicListEditor(
                     singleLine = true
                 )
                 IconButton(onClick = { onRemoveItem(index) }) {
-                    Icon(Icons.Default.Close, contentDescription = "Remove item", tint = MaterialTheme.colorScheme.error)
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_item), tint = MaterialTheme.colorScheme.error)
                 }
             }
         }
@@ -70,7 +73,7 @@ fun DynamicListEditor(
         TextButton(onClick = onAddItem) {
             Icon(Icons.Default.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Add Item")
+            Text(stringResource(R.string.add_item))
         }
     }
 }
@@ -84,7 +87,7 @@ fun DynamicPairEditor(
     onRemovePair: (index: Int) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Matching Pairs", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.matching_pairs), style = MaterialTheme.typography.titleMedium)
         
         pairs.forEachIndexed { index, pair ->
             Row(
@@ -96,23 +99,23 @@ fun DynamicPairEditor(
                     value = pair.first,
                     onValueChange = { onPairChange(index, it, pair.second) },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Left side") }
+                    placeholder = { Text(stringResource(R.string.left_side)) }
                 )
                 OutlinedTextField(
                     value = pair.second,
                     onValueChange = { onPairChange(index, pair.first, it) },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Right side") }
+                    placeholder = { Text(stringResource(R.string.right_side)) }
                 )
                 IconButton(onClick = { onRemovePair(index) }) {
-                    Icon(Icons.Default.Close, contentDescription = "Remove pair", tint = MaterialTheme.colorScheme.error)
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_pair), tint = MaterialTheme.colorScheme.error)
                 }
             }
         }
         TextButton(onClick = onAddPair) {
             Icon(Icons.Default.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Add Pair")
+            Text(stringResource(R.string.add_pair))
         }
     }
 }

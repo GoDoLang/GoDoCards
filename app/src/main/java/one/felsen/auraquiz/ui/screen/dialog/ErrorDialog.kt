@@ -1,5 +1,8 @@
 package one.felsen.auraquiz.ui.screen.dialog
 
+import androidx.compose.ui.res.stringResource
+import one.felsen.auraquiz.R
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -17,7 +20,7 @@ fun ErrorDialog(
     DialogComponent(onDismissRequest = onDismissRequest) {
         Icon(
             imageVector = Icons.Outlined.ErrorOutline,
-            contentDescription = "Error",
+            contentDescription = stringResource(R.string.error),
             modifier = Modifier.size(48.dp),
             tint = MaterialTheme.colorScheme.error
         )
