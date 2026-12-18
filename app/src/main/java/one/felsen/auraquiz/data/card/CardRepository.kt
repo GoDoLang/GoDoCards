@@ -15,7 +15,7 @@ class CardRepository(
     fun getCards(deckId: Uuid): Flow<List<CardEntity>> = cardDao.getCards(deckId)
     suspend fun insertCard(card: CardEntity) = cardDao.insertCard(card)
 
-    suspend fun getCardById(id: Uuid) = cardDao.getCardById(id)
+    fun getCardById(id: Uuid): Flow<CardEntity?> = cardDao.getCardById(id)
     suspend fun updateCard(card: CardEntity) = cardDao.updateCard(card)
     suspend fun deleteCard(card: CardEntity) = cardDao.deleteCard(card)
     suspend fun updateCardWithTimestamp(card: CardEntity) {

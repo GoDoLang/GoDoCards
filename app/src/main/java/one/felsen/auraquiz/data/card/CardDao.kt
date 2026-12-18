@@ -17,7 +17,7 @@ interface CardDao {
 
 
     @Query("SELECT * FROM cards WHERE id = :id")
-    suspend fun getCardById(id: Uuid): CardEntity?
+    fun getCardById(id: Uuid): Flow<CardEntity?>
 
     @Query(
         """
@@ -157,7 +157,7 @@ interface CardDao {
     suspend fun upsertCardData(cardDataEntity: CardDataEntity)
 
     @Query("SELECT * FROM decks")
-    fun getAllDecks(): List<DeckEntity>
+    suspend fun getAllDecks(): List<DeckEntity>
 
     @Insert
     suspend fun insertReviewLogIgnore(reviewLog: ReviewLogEntity)

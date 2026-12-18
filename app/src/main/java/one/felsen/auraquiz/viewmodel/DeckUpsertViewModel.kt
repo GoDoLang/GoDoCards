@@ -30,24 +30,19 @@ class DeckUpsertViewModel(private val repository: DeckRepository, private val uu
 
     fun loadDeck() {
         viewModelScope.launch {
-            _uiState.value = UiState.Loading
-
             if (uuid == null) {
                 Log.d("DeckUpsertViewModel", "UUID is null")
                 _uiState.value = UiState.Error("UUID is null")
                 return@launch
             }
 
-            val deck = repository.getDeckById(uuid)
-
-            if (deck == null) {
-                Log.d("DeckUpsertViewModel", "Deck not found")
-                _uiState.value = UiState.Error("Deck not found")
-                return@launch
+            repository.getDeckById(uuid).collect { deck ->
+                if (deck == null) {
+                    _uiState.value = UiState.Error("Deck not found")
+                } else if (_uiState.value !is UiState.Success || (_uiState.value as? UiState.Success)?.data !is DeckUpsertState.SAVED) {
+                    _uiState.value = UiState.Success(DeckUpsertState.EDITING(deck))
+                }
             }
-
-            Log.d("DeckUpsertViewModel", "Deck found: ${deck.name}")
-            _uiState.value = UiState.Success(DeckUpsertState.EDITING(deck))
         }
     }
 

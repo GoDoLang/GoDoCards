@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import one.felsen.auraquiz.data.card.CardData
 import one.felsen.auraquiz.data.card.CardEntity
@@ -34,24 +35,19 @@ class CardUpsertViewModel(
 
     fun loadCard() {
         viewModelScope.launch {
-            _uiState.value = UiState.Loading
-
             if (cardId == null) {
                 Log.d("CardUpsertViewModel", "Card UUID is null")
                 _uiState.value = UiState.Error("Card UUID is null")
                 return@launch
             }
 
-            val card = repository.getCardById(cardId)
-
-            if (card == null) {
-                Log.d("CardUpsertViewModel", "Card not found")
-                _uiState.value = UiState.Error("Card not found")
-                return@launch
+            repository.getCardById(cardId).collect { card ->
+                if (card == null) {
+                    _uiState.value = UiState.Error("Card not found")
+                } else if (_uiState.value !is UiState.Success || (_uiState.value as? UiState.Success)?.data !is CardUpsertState.SAVED) {
+                    _uiState.value = UiState.Success(CardUpsertState.EDITING(card))
+                }
             }
-
-            Log.d("CardUpsertViewModel", "Card found: ${card.title}")
-            _uiState.value = UiState.Success(CardUpsertState.EDITING(card))
         }
     }
 

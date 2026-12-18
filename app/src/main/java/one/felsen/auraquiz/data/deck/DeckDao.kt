@@ -18,7 +18,7 @@ interface DeckDao {
     suspend fun insertDeck(deck: DeckEntity)
 
     @Query("SELECT * FROM decks WHERE id = :id")
-    suspend fun getDeckById(id: Uuid): DeckEntity?
+    fun getDeckById(id: Uuid): Flow<DeckEntity?>
 
     @Update
     suspend fun updateDeck(deck: DeckEntity)
