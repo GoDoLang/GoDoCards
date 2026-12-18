@@ -141,13 +141,14 @@ interface CardDao {
     """)
     suspend fun getNewCardsStudiedCountSinceOnDeck(startOfDayTimestamp: Long, id: Uuid): Int
 
+    // Use c.id to order by UUID (psuedo-random)
     @Transaction
     @Query("""
         SELECT c.* FROM cards c
         INNER JOIN decks d ON c.deckId = d.id
         LEFT JOIN card_data cd ON c.id = cd.id
         WHERE d.active = 1 AND c.active = 1 AND cd.id IS NULL AND d.id = :deckId
-        ORDER BY c.priority DESC, RANDOM()
+        ORDER BY c.priority DESC, c.id
         LIMIT 1
     """)
     suspend fun getNextNewCard(deckId: Uuid): CardWithData?
