@@ -13,19 +13,28 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import one.felsen.auraquiz.data.card.CardRepository
 import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.ui.quiz.QuizScreen
+import org.godolang.cards.R
 
 @Composable
-fun HomeScreen(onOpenDecks: () -> Unit, onOpenSettings: () -> Unit, cardRepository: CardRepository, settingsRepository: SettingsRepository) {
+fun HomeScreen(
+    onOpenDecks: () -> Unit,
+    onOpenSettings: () -> Unit,
+    cardRepository: CardRepository,
+    settingsRepository: SettingsRepository
+) {
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("AuraQuiz", fontWeight = FontWeight.Bold) },
+                title = {
+                    Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
+                },
                 actions = {
                     IconButton(onClick = onOpenDecks) {
                         Icon(
