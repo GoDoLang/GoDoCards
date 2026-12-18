@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.deck
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

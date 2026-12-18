@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.quiz
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

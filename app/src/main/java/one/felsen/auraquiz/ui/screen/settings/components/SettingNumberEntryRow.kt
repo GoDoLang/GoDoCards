@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.settings.components
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog

@@ -25,6 +25,8 @@
     <string name="setup_scheduler">Lernplan für Karten konfigurieren</string>
     <string name="general">Allgemein</string>
     <string name="appearance">Darstellung</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemstandard</string>
     <string name="dynamic_colors">Dynamische Farben</string>
     <string name="enable_dynamic_colors">Farben passend zum Hintergrundbild verwenden</string>
     <string name="show_on_lockscreen">Auf dem Sperrbildschirm anzeigen</string>

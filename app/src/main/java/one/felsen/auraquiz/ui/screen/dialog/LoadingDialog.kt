@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.dialog
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size

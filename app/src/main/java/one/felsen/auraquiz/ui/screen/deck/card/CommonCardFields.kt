@@ -1,7 +1,7 @@
 package one.felsen.auraquiz.ui.screen.deck.card
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
+import org.godolang.cards.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons

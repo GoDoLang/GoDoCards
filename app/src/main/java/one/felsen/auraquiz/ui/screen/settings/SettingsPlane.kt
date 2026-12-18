@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.settings
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding

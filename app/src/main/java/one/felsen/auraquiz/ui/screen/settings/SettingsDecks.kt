@@ -1,8 +1,5 @@
 package one.felsen.auraquiz.ui.screen.settings
 
-import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -49,8 +47,9 @@ import one.felsen.auraquiz.ui.UiState
 import one.felsen.auraquiz.ui.screen.dialog.DialogComponent
 import one.felsen.auraquiz.ui.screen.dialog.ErrorDialog
 import one.felsen.auraquiz.ui.screen.dialog.LoadingDialog
-import one.felsen.auraquiz.viewmodel.DecksViewModel
 import one.felsen.auraquiz.ui.screen.settings.components.ListComponent
+import one.felsen.auraquiz.viewmodel.DecksViewModel
+import org.godolang.cards.R
 import kotlin.uuid.Uuid
 
 @Composable
@@ -114,8 +113,8 @@ fun SettingsDecks(
 
                             when (item.second) {
                                 "Create" -> onSelectCreate()
-                                stringResource(R.string.import_decks) -> showUploadDialog = true
-                                stringResource(R.string.export_decks) -> onSelectExport()
+                                "Import" -> showUploadDialog = true
+                                "Export" -> onSelectExport()
                             }
                         },
                         icon = { Icon(item.first, contentDescription = null) },

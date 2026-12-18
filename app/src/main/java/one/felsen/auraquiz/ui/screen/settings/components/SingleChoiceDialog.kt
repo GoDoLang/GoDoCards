@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.settings.components
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +26,7 @@ fun <T> SingleChoiceDialog(
     title: String,
     options: List<T>,
     selected: T?,
-    labelFor: (T) -> String,
+    labelFor: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     onDismiss: () -> Unit
 ) {

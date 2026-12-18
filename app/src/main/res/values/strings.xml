@@ -24,6 +24,8 @@
     <string name="setup_scheduler">Configure how cards are scheduled</string>
     <string name="general">General</string>
     <string name="appearance">Appearance</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
     <string name="dynamic_colors">Dynamic colors</string>
     <string name="enable_dynamic_colors">Use colors based on your wallpaper</string>
     <string name="show_on_lockscreen">Show on lock screen</string>

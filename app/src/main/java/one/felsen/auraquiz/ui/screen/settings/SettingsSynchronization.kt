@@ -1,8 +1,7 @@
 package one.felsen.auraquiz.ui.screen.settings
 
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
-
+import org.godolang.cards.R
 import androidx.compose.runtime.Composable
 import one.felsen.auraquiz.settings.SettingsViewModel
 import one.felsen.auraquiz.ui.screen.settings.components.SettingDescriptionRow

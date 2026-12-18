@@ -6,7 +6,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import one.felsen.auraquiz.settings.FastSkip
-import one.felsen.auraquiz.R
+import org.godolang.cards.R
 import one.felsen.auraquiz.settings.SettingsViewModel
 import one.felsen.auraquiz.ui.screen.settings.components.SettingCategoryTitle
 import one.felsen.auraquiz.ui.screen.settings.components.SettingNumberEntryRow

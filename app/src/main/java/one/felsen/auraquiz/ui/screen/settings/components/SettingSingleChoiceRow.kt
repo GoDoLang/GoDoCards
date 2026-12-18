@@ -11,7 +11,7 @@ fun <T> SettingSingleChoiceRow(
     title: String,
     options: List<T>,
     selected: T?,
-    labelFor: (T) -> String,
+    labelFor: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     description: String? = null
 ) {

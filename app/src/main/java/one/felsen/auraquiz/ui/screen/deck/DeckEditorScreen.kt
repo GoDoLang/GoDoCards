@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import one.felsen.auraquiz.R
+import org.godolang.cards.R
 import java.text.SimpleDateFormat
 import java.util.*
 
