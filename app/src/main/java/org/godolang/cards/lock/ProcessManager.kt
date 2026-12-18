@@ -1,4 +1,4 @@
-package one.felsen.auraquiz.lock
+package org.godolang.cards.lock
 
 import android.content.Context
 import android.content.Intent

@@ -3,7 +3,7 @@ package one.felsen.auraquiz.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import one.felsen.auraquiz.lock.ProcessManager
+import org.godolang.cards.lock.ProcessManager
 
 class SettingsViewModel(private val repo: SettingsRepository) : ViewModel() {
 

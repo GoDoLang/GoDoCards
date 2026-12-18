@@ -14,12 +14,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import one.felsen.auraquiz.data.AppDatabase
-import one.felsen.auraquiz.lock.ProcessManager
 import one.felsen.auraquiz.settings.AppTheme
 import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.settings.SettingsViewModel
 import one.felsen.auraquiz.ui.screen.HomeNavigation
 import one.felsen.auraquiz.ui.theme.AuraQuizTheme
+import org.godolang.cards.lock.ProcessManager
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

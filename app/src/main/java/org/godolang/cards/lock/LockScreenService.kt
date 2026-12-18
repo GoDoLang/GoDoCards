@@ -1,4 +1,4 @@
-package one.felsen.auraquiz.lock
+package org.godolang.cards.lock
 
 import android.R.drawable
 import android.app.KeyguardManager
