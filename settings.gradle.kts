@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AuraQuiz"
+rootProject.name = "GoDoCards"
 include(":app")
