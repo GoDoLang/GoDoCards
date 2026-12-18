@@ -119,4 +119,9 @@
     <string name="listening_for_screen_wake">Listening for screen wake…</string>
     <string name="lock_screen_service">Lock screen service</string>
     <string name="no_cards_available_for_study">There are no cards available to study right now.</string>
+    <string name="deck_counts_info">Card counts information</string>
+    <string name="deck_counts_info_title">Deck counts</string>
+    <string name="deck_due_count_info">Due cards</string>
+    <string name="deck_new_count_info">New cards</string>
+    <string name="deck_remaining_count_info">New cards still available today, up to the daily limit for this deck</string>
 </resources>

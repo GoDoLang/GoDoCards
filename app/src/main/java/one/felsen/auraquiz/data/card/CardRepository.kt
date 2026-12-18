@@ -1,15 +1,10 @@
 package one.felsen.auraquiz.data.card
 
-import android.os.Build
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import kotlin.time.Duration.Companion.days
 import kotlin.uuid.Uuid
 
 class CardRepository(
@@ -17,6 +12,12 @@ class CardRepository(
 ) {
 
     fun getCards(deckId: Uuid): Flow<List<CardEntity>> = cardDao.getCards(deckId)
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observeDecksWithStats(maxNew: Flow<Int>): Flow<List<DeckWithStats>> = maxNew.flatMapLatest { limit ->
+        val now = System.currentTimeMillis()
+        val startOfDay = studyDayStartTimestamp(now)
+        cardDao.observeDecksWithStats(now, startOfDay, limit)
+    }
     suspend fun insertCard(card: CardEntity) = cardDao.insertCard(card)
 
     fun getCardById(id: Uuid): Flow<CardEntity?> = cardDao.getCardById(id)
@@ -41,25 +42,12 @@ class CardRepository(
     @OptIn(ExperimentalCoroutinesApi::class)
     fun getNextCardToStudy(settingsMax: Int): Flow<CardWithData?> {
         val now = System.currentTimeMillis()
-
-        // Try to get a due card from an active deck first
-        val fourAmTimestamp: Long = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            LocalDate.now()
-                .atTime(LocalTime.of(4, 0))
-                .atZone(ZoneId.systemDefault())
-                .toInstant()
-                .toEpochMilli()
-        } else {
-            now.minus(1.days.inWholeMilliseconds)
-        }
+        val studyDayStart = studyDayStartTimestamp(now)
 
         val newCardFlow = cardDao.getAllDecks().flatMapLatest { decks ->
             if (decks.isEmpty()) return@flatMapLatest flowOf(null)
             combine(decks.map { deck ->
-                combine(
-                    cardDao.getNewCardsStudiedCountSinceOnDeck(fourAmTimestamp, deck.id),
-                    cardDao.getNextNewCard(deck.id)
-                ) { studied, card -> if (studied < settingsMax) card else null }
+                cardDao.getNextNewCard(deck.id, studyDayStart, settingsMax)
             }) { candidates -> candidates.filterNotNull().minByOrNull { it.card.priority } }
         }
         return combine(cardDao.getNextDueCard(now), newCardFlow) { dueCard, newCard -> dueCard ?: newCard }

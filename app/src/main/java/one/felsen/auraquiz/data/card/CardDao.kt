@@ -28,6 +28,28 @@ interface CardDao {
     )
     fun getCards(deckId: Uuid): Flow<List<CardEntity>>
 
+    @Query("""
+        SELECT d.*,
+            (SELECT COUNT(*) FROM cards c
+             LEFT JOIN card_data cd ON cd.id = c.id
+             WHERE c.deckId = d.id AND c.active = 1 AND cd.id IS NULL) AS newCount,
+            (SELECT COUNT(*) FROM cards c
+             INNER JOIN card_data cd ON cd.id = c.id
+             WHERE c.deckId = d.id AND c.active = 1 AND cd.dueDate <= :currentTimestamp) AS dueCount,
+            MIN(
+                (SELECT COUNT(*) FROM cards c
+                 LEFT JOIN card_data cd ON cd.id = c.id
+                 WHERE c.deckId = d.id AND c.active = 1 AND cd.id IS NULL),
+                MAX(0, :maxNew - (SELECT COUNT(*) FROM cards c
+                                  INNER JOIN card_data cd ON cd.id = c.id
+                                  WHERE c.deckId = d.id
+                                    AND cd.creationTimestamp >= :startOfDayTimestamp))
+            ) AS remainingNewCount
+        FROM decks d
+        ORDER BY d.updatedTimestamp DESC
+    """)
+    fun observeDecksWithStats(currentTimestamp: Long, startOfDayTimestamp: Long, maxNew: Int): Flow<List<DeckWithStats>>
+
     @Insert
     suspend fun insertCard(card: CardEntity)
 
@@ -148,10 +170,14 @@ interface CardDao {
         INNER JOIN decks d ON c.deckId = d.id
         LEFT JOIN card_data cd ON c.id = cd.id
         WHERE d.active = 1 AND c.active = 1 AND cd.id IS NULL AND d.id = :deckId
+          AND (SELECT COUNT(*) FROM card_data studied
+               INNER JOIN cards studiedCard ON studiedCard.id = studied.id
+               WHERE studiedCard.deckId = :deckId
+                 AND studied.creationTimestamp >= :startOfDayTimestamp) < :maxNew
         ORDER BY c.priority DESC, c.id
         LIMIT 1
     """)
-    fun getNextNewCard(deckId: Uuid): Flow<CardWithData?>
+    fun getNextNewCard(deckId: Uuid, startOfDayTimestamp: Long, maxNew: Int): Flow<CardWithData?>
 
     @Upsert
     suspend fun upsertCardData(cardDataEntity: CardDataEntity)

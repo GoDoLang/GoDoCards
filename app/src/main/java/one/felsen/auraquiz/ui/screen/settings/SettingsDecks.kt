@@ -16,10 +16,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -42,13 +44,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import one.felsen.auraquiz.data.deck.DeckRepository
+import one.felsen.auraquiz.data.card.CardRepository
+import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.ui.UiState
 import one.felsen.auraquiz.ui.screen.dialog.DialogComponent
 import one.felsen.auraquiz.ui.screen.dialog.ErrorDialog
 import one.felsen.auraquiz.ui.screen.dialog.LoadingDialog
 import one.felsen.auraquiz.ui.screen.settings.components.ListComponent
-import one.felsen.auraquiz.viewmodel.DecksViewModel
+import one.felsen.auraquiz.viewmodel.DecksWithStatsViewModel
 import org.godolang.cards.R
 import kotlin.uuid.Uuid
 
@@ -59,7 +62,8 @@ fun SettingsDecks(
     onSelectImport: (Uri) -> Unit,
     onSelectCreate: () -> Unit,
     onSelectExport: () -> Unit,
-    deckRepository: DeckRepository
+    cardRepository: CardRepository,
+    settingsRepository: SettingsRepository
 ) {
 
     val filePickerLauncher = rememberLauncherForActivityResult(
@@ -70,7 +74,7 @@ fun SettingsDecks(
         }
     }
 
-    val decksViewModel = viewModel { DecksViewModel(deckRepository) }
+    val decksViewModel = viewModel { DecksWithStatsViewModel(cardRepository, settingsRepository) }
     val uiState by decksViewModel.uiState.collectAsStateWithLifecycle()
 
     val listState = rememberLazyListState()
@@ -85,9 +89,14 @@ fun SettingsDecks(
     )
 
     var showUploadDialog by remember { mutableStateOf(false) }
+    var showCountsInfo by rememberSaveable { mutableStateOf(false) }
 
     SettingsPlane(
-        title = stringResource(R.string.decks), onBack = onBack, floatingActionButton = {
+        title = stringResource(R.string.decks), onBack = onBack, actions = {
+            IconButton(onClick = { showCountsInfo = true }) {
+                Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.deck_counts_info))
+            }
+        }, floatingActionButton = {
             FloatingActionButtonMenu(
                 expanded = fabMenuExpanded, button = {
                     ToggleFloatingActionButton(
@@ -162,9 +171,10 @@ fun SettingsDecks(
                 } else {
                     ListComponent(
                         items = decks,
-                        indexId = { deck -> deck.id },
-                        onItemClicked = { deck -> onSelectDeck(deck.id) },
-                    ) { index, deck ->
+                        indexId = { item -> item.deck.id },
+                        onItemClicked = { item -> onSelectDeck(item.deck.id) },
+                    ) { _, item ->
+                        val deck = item.deck
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -172,26 +182,24 @@ fun SettingsDecks(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "${index + 1}",
+                                    text = "${item.dueCount}",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Text(
-                                    text = "${index + 1}",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.secondary
-                                )
-                                Text(
-                                    text = "${index + 1}",
+                                    text = "${item.newCount}",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.tertiary
+                                )
+                                Text(
+                                    text = "${item.remainingNewCount}",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.secondary
                                 )
                             }
 
@@ -255,6 +263,15 @@ fun SettingsDecks(
                         Text(stringResource(R.string.select_file))
                     }
                 }
+            }
+        }
+
+        if (showCountsInfo) {
+            DialogComponent(onDismissRequest = { showCountsInfo = false }) {
+                Text(stringResource(R.string.deck_counts_info_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.deck_due_count_info), color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.deck_new_count_info), color = MaterialTheme.colorScheme.tertiary)
+                Text(stringResource(R.string.deck_remaining_count_info), color = MaterialTheme.colorScheme.secondary)
             }
         }
     }

@@ -72,7 +72,8 @@ fun HomeNavigation(
                         onSelectImport = { navigate(DeckImportScreen(it)) },
                         onSelectCreate = { navigate(DeckCreateScreen) },
                         onSelectExport = { navigate(DeckExportScreen) },
-                        deckRepository = deckRepository,
+                        cardRepository = cardRepository,
+                        settingsRepository = settingsRepository,
                         onSelectDeck = {
                             navigate(DeckOverviewScreen(it))
                         })
