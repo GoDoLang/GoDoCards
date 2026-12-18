@@ -1,8 +1,8 @@
 package one.felsen.auraquiz.ui.quiz
 
+import one.felsen.auraquiz.ui.NoCardsAvailableException
 import androidx.compose.ui.res.stringResource
 import org.godolang.cards.R
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
@@ -91,7 +91,9 @@ fun QuizScreen(
                             modifier = Modifier.fillMaxSize()
                         ) {
                             Text(
-                                text = state.message,
+                                text = if (state.cause is NoCardsAvailableException) {
+                                    stringResource(R.string.no_cards_available_for_study)
+                                } else state.message,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.error,
                                 textAlign = TextAlign.Center,

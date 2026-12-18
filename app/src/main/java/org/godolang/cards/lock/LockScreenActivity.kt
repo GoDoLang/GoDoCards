@@ -34,6 +34,7 @@ import one.felsen.auraquiz.trivia.TriviaRepository
 import one.felsen.auraquiz.ui.quiz.QuizAppearance
 import one.felsen.auraquiz.ui.quiz.QuizScreen
 import one.felsen.auraquiz.ui.theme.AuraQuizTheme
+import org.godolang.cards.R
 import android.graphics.Color as AndroidColor
 
 class LockScreenActivity : ComponentActivity() {
@@ -144,7 +145,7 @@ class LockScreenActivity : ComponentActivity() {
                             settingsRepository = settingsRepository
                         )
                     } ?: Text(
-                        text = "No questions available",
+                        text = getString(R.string.no_questions_available),
                         color = Color.White,
                         modifier = Modifier.padding(24.dp)
                     )

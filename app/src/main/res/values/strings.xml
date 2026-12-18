@@ -104,7 +104,7 @@
     <string name="info">Info</string>
     <string name="error">Error</string>
     <string name="sync_not_ready">Device-to-device sync is not ready yet. Please check back later.</string>
-    <string name="made_by">Made with ♥ by felsen.one</string>
+    <string name="made_by">Made with ♥ by GoDoLang.org</string>
     <string name="open_source_github">Open source on GitHub</string>
     <string name="merge">Merge</string>
     <string name="merge_description">For each item, keep the version with the most recent update.</string>
@@ -113,4 +113,10 @@
     <string name="prefer_local">Prefer data on this device</string>
     <string name="prefer_local_description">Keep data on this device when it conflicts with imported data.</string>
     <string name="back">Back</string>
+    <string name="create">Create</string>
+    <string name="version_name">Version %1$s</string>
+    <string name="lock_screen_active">Lock screen active</string>
+    <string name="listening_for_screen_wake">Listening for screen wake…</string>
+    <string name="lock_screen_service">Lock screen service</string>
+    <string name="no_cards_available_for_study">There are no cards available to study right now.</string>
 </resources>

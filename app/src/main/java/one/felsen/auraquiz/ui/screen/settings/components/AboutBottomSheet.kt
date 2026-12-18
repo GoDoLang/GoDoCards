@@ -1,7 +1,5 @@
 package one.felsen.auraquiz.ui.screen.settings.components
 
-import androidx.compose.ui.res.stringResource
-import org.godolang.cards.R
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.foundation.layout.Column
@@ -19,7 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.godolang.cards.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,10 +39,10 @@ fun AboutBottomSheet(onDismiss: () -> Unit) {
                 @Suppress("DEPRECATION")
                 context.packageManager.getPackageInfo(context.packageName, 0).versionName
             }
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (_: PackageManager.NameNotFoundException) {
             "Unknown"
         }
-    }
+    } ?: "Unknown"
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -55,7 +55,7 @@ fun AboutBottomSheet(onDismiss: () -> Unit) {
             Text(appName, style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(4.dp))
             Text(
-                "Version $versionName",
+                stringResource(R.string.version_name, versionName),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

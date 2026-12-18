@@ -105,7 +105,7 @@
     <string name="info">Info</string>
     <string name="error">Fehler</string>
     <string name="sync_not_ready">Die Synchronisierung zwischen Geräten ist noch nicht verfügbar. Schau später wieder vorbei.</string>
-    <string name="made_by">Mit ♥ erstellt von felsen.one</string>
+    <string name="made_by">Mit ♥ erstellt von GoDoLang.org</string>
     <string name="open_source_github">Open Source auf GitHub</string>
     <string name="merge">Zusammenführen</string>
     <string name="merge_description">Für jeden Eintrag wird die zuletzt bearbeitete Version übernommen.</string>
@@ -114,4 +114,10 @@
     <string name="prefer_local">Daten auf diesem Gerät bevorzugen</string>
     <string name="prefer_local_description">Bei Konflikten die Daten auf diesem Gerät beibehalten.</string>
     <string name="back">Zurück</string>
+    <string name="create">Erstellen</string>
+    <string name="version_name">Version %1$s</string>
+    <string name="lock_screen_active">Sperrbildschirm aktiv</string>
+    <string name="listening_for_screen_wake">Warten auf das Einschalten des Bildschirms…</string>
+    <string name="lock_screen_service">Sperrbildschirmdienst</string>
+    <string name="no_cards_available_for_study">Zurzeit sind keine Karten zum Lernen verfügbar.</string>
 </resources>

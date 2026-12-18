@@ -15,6 +15,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.registerReceiver
+import org.godolang.cards.R
 
 class LockScreenService : Service() {
 
@@ -54,8 +55,8 @@ class LockScreenService : Service() {
 
         createNotificationChannel()
         val notification = NotificationCompat.Builder(this, "lock_service_channel")
-            .setContentTitle("Lock Screen Active")
-            .setContentText("Listening for screen wake...")
+            .setContentTitle(getString(R.string.lock_screen_active))
+            .setContentText(getString(R.string.listening_for_screen_wake))
             .setSmallIcon(drawable.ic_lock_lock)
             .build()
 
@@ -86,7 +87,7 @@ class LockScreenService : Service() {
             // Channel for the foreground service (low importance)
             val serviceChannel = NotificationChannel(
                 "lock_service_channel",
-                "Lock Screen Service",
+                getString(R.string.lock_screen_service),
                 NotificationManager.IMPORTANCE_LOW
             )
             manager.createNotificationChannel(serviceChannel)

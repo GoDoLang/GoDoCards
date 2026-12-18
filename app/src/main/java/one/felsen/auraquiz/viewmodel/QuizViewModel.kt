@@ -16,6 +16,7 @@ import one.felsen.auraquiz.data.card.CardWithData
 import one.felsen.auraquiz.data.card.ReviewLogEntity
 import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.ui.UiState
+import one.felsen.auraquiz.ui.NoCardsAvailableException
 import one.felsen.fsrskt.fsrs6.FsrsCalculator
 import one.felsen.fsrskt.fsrs6.FsrsRating
 import one.felsen.fsrskt.fsrs6.FsrsState
@@ -59,7 +60,10 @@ class QuizViewModel(private val cardRepository: CardRepository, private val sett
                     _uiState.value = UiState.Success(nextCard)
                     startUpdate(false)
                 } else {
-                    _uiState.value = UiState.Error("No cards available for study.")
+                    _uiState.value = UiState.Error(
+                        message = "",
+                        cause = NoCardsAvailableException()
+                    )
                     startUpdate(true)
                 }
             } catch (e: Exception) {

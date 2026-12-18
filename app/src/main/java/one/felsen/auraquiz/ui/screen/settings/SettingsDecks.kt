@@ -79,7 +79,7 @@ fun SettingsDecks(
     var fabMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
     val items = listOf(
-        Icons.Filled.Add to "Create",
+        Icons.Filled.Add to stringResource(R.string.create),
         Icons.Filled.Upload to stringResource(R.string.import_decks),
         Icons.Filled.Download to stringResource(R.string.export_decks)
     )
@@ -111,10 +111,10 @@ fun SettingsDecks(
                         onClick = {
                             fabMenuExpanded = false
 
-                            when (item.second) {
-                                "Create" -> onSelectCreate()
-                                "Import" -> showUploadDialog = true
-                                "Export" -> onSelectExport()
+                            when (item.first) {
+                                Icons.Filled.Add -> onSelectCreate()
+                                Icons.Filled.Upload -> showUploadDialog = true
+                                Icons.Filled.Download -> onSelectExport()
                             }
                         },
                         icon = { Icon(item.first, contentDescription = null) },
