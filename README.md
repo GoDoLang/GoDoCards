@@ -55,26 +55,50 @@ Minimum SDK is **24**, target/compile SDK is **37**.
 
 ## Getting Started
 
-### Prerequisites
+This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM), Server.
 
-- IntelliJ IDEA with JDK 17+
-- Android device/emulator running Android 7.0 (API 24) or newer
+* [/app/iosApp](./app/iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose
+  Multiplatform,
+  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
 
-### Building
+* [/app/shared](./app/shared/src) is for code that will be shared across your Compose Multiplatform applications.
+  It contains several subfolders:
+    - [commonMain](./app/shared/src/commonMain/kotlin) is for code that’s common for all targets.
+    - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
+      For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
+      the [iosMain](./app/shared/src/iosMain/kotlin) folder would be the right place for such calls.
+      Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./app/shared/src/jvmMain/kotlin)
+      folder is the appropriate location.
 
-```bash
-./gradlew assembleDebug
-```
+* [/core](./core/src) is for the code that will be shared between all targets in the project.
+  The most important subfolder is [commonMain](./core/src/commonMain/kotlin). If preferred, you
+  can add code to the platform-specific folders here too.
 
-The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk`. Install it with:
+* [/server](./server/src/main/kotlin) is for the Ktor server application.
 
-```bash
-adb install app/build/outputs/apk/debug/app-debug.apk
-```
+### Running the apps
 
-To test the lock screen quiz, enable **Settings → Show on lockscreen**, grant the overlay permission when prompted, lock
-your device, and turn the screen back on.
+Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and
+options:
 
-## Status
+- Android app: `./gradlew :app:androidApp:assembleDebug`
+- Desktop app:
+    - Hot reload: `./gradlew :app:desktopApp:hotRun --auto`
+    - Standard run: `./gradlew :app:desktopApp:run`
+- Server: `./gradlew :server:run`
+- Web app:
+    - Wasm target (faster, modern browsers): `./gradlew :app:webApp:wasmJsBrowserDevelopmentRun`
+    - JS target (slower, supports older browsers): `./gradlew :app:webApp:jsBrowserDevelopmentRun`
+- iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
 
-The app is under active development.
+### Running tests
+
+Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+
+- Android tests: `./gradlew :app:shared:testAndroidHostTest`
+- Desktop tests: `./gradlew :app:shared:jvmTest`
+- Server tests: `./gradlew :server:test`
+- Web tests:
+    - Wasm target: `./gradlew :app:shared:wasmJsTest`
+    - JS target: `./gradlew :app:shared:jsTest`
+- iOS tests: `./gradlew :app:shared:iosSimulatorArm64Test`
