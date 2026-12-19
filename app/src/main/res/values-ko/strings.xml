@@ -122,6 +122,10 @@
     <string name="no_cards_available_for_study">지금 학습할 카드가 없습니다.</string>
     <string name="deck_counts_info">카드 수 정보</string>
     <string name="deck_counts_info_title">덱 카드 수</string>
+    <string name="deck_disabled">비활성화된 덱</string>
+    <string name="deck_swipe_hint">덱을 좌우로 밀어 활성화하거나 비활성화하세요.</string>
+    <string name="deck_disabled_message">덱을 비활성화했습니다</string>
+    <string name="deck_enabled_message">덱을 활성화했습니다</string>
     <string name="deck_due_count_info">복습할 카드</string>
     <string name="deck_new_count_info">새 카드</string>
     <string name="deck_remaining_count_info">덱별 일일 한도 내에서 오늘 학습할 수 있는 남은 새 카드</string>

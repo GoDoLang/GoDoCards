@@ -122,6 +122,10 @@
     <string name="no_cards_available_for_study">Zurzeit sind keine Karten zum Lernen verfügbar.</string>
     <string name="deck_counts_info">Informationen zu Kartenanzahlen</string>
     <string name="deck_counts_info_title">Kartenanzahl des Stapels</string>
+    <string name="deck_disabled">Stapel deaktiviert</string>
+    <string name="deck_swipe_hint">Wische einen Stapel, um ihn zu aktivieren oder zu deaktivieren.</string>
+    <string name="deck_disabled_message">Stapel deaktiviert</string>
+    <string name="deck_enabled_message">Stapel aktiviert</string>
     <string name="deck_due_count_info">Fällige Karten</string>
     <string name="deck_new_count_info">Neue Karten</string>
     <string name="deck_remaining_count_info">Heute noch verfügbare neue Karten bis zum Tageslimit dieses Stapels</string>

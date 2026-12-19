@@ -2,6 +2,7 @@ package one.felsen.auraquiz.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -9,10 +10,16 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import one.felsen.auraquiz.data.card.CardRepository
 import one.felsen.auraquiz.data.card.DeckWithStats
+import one.felsen.auraquiz.data.deck.DeckRepository
+import one.felsen.auraquiz.data.deck.DeckEntity
 import one.felsen.auraquiz.ui.UiState
 import one.felsen.auraquiz.settings.SettingsRepository
 
-class DecksWithStatsViewModel(repository: CardRepository, settingsRepository: SettingsRepository) : ViewModel() {
+class DecksWithStatsViewModel(
+    repository: CardRepository,
+    private val deckRepository: DeckRepository,
+    settingsRepository: SettingsRepository
+) : ViewModel() {
     val uiState: StateFlow<UiState<List<DeckWithStats>>> = repository.observeDecksWithStats(settingsRepository.getMaxNew())
         .map<List<DeckWithStats>, UiState<List<DeckWithStats>>> { UiState.Success(it) }
         .onStart { emit(UiState.Loading) }
@@ -21,4 +28,10 @@ class DecksWithStatsViewModel(repository: CardRepository, settingsRepository: Se
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = UiState.Loading
         )
+
+    fun toggleDeckActive(deck: DeckEntity) {
+        viewModelScope.launch {
+            deckRepository.updateDeckWithTimestamp(deck.copy(active = !deck.active))
+        }
+    }
 }

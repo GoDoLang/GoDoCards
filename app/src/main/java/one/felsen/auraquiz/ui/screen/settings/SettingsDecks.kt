@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
@@ -25,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.material3.animateFloatingActionButton
@@ -33,18 +35,22 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import one.felsen.auraquiz.data.card.CardRepository
+import one.felsen.auraquiz.data.deck.DeckRepository
 import one.felsen.auraquiz.settings.SettingsRepository
 import one.felsen.auraquiz.ui.UiState
 import one.felsen.auraquiz.ui.screen.dialog.DialogComponent
@@ -63,6 +69,7 @@ fun SettingsDecks(
     onSelectCreate: () -> Unit,
     onSelectExport: () -> Unit,
     cardRepository: CardRepository,
+    deckRepository: DeckRepository,
     settingsRepository: SettingsRepository
 ) {
 
@@ -74,7 +81,7 @@ fun SettingsDecks(
         }
     }
 
-    val decksViewModel = viewModel { DecksWithStatsViewModel(cardRepository, settingsRepository) }
+    val decksViewModel = viewModel { DecksWithStatsViewModel(cardRepository, deckRepository, settingsRepository) }
     val uiState by decksViewModel.uiState.collectAsStateWithLifecycle()
 
     val listState = rememberLazyListState()
@@ -90,9 +97,13 @@ fun SettingsDecks(
 
     var showUploadDialog by remember { mutableStateOf(false) }
     var showCountsInfo by rememberSaveable { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val deckDisabledMessage = stringResource(R.string.deck_disabled_message)
+    val deckEnabledMessage = stringResource(R.string.deck_enabled_message)
 
     SettingsPlane(
-        title = stringResource(R.string.decks), onBack = onBack, actions = {
+        title = stringResource(R.string.decks), onBack = onBack, snackbarHostState = snackbarHostState, actions = {
             IconButton(onClick = { showCountsInfo = true }) {
                 Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.deck_counts_info))
             }
@@ -173,11 +184,20 @@ fun SettingsDecks(
                         items = decks,
                         indexId = { item -> item.deck.id },
                         onItemClicked = { item -> onSelectDeck(item.deck.id) },
+                        onItemSwiped = { item ->
+                            decksViewModel.toggleDeckActive(item.deck)
+                            coroutineScope.launch {
+                                snackbarHostState.showSnackbar(
+                                    if (item.deck.active) deckDisabledMessage else deckEnabledMessage
+                                )
+                            }
+                        },
                     ) { _, item ->
                         val deck = item.deck
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .graphicsLayer { alpha = if (deck.active) 1f else 0.82f }
                                 .padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -207,14 +227,22 @@ fun SettingsDecks(
                             Column(
                                 modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(
-                                    text = deck.name,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .basicMarquee(),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = deck.name,
+                                        modifier = Modifier.weight(1f).basicMarquee(),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    if (!deck.active) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Block,
+                                            contentDescription = stringResource(R.string.deck_disabled),
+                                            modifier = Modifier.size(18.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
 
                                 Text(
                                     text = deck.description,
@@ -272,6 +300,7 @@ fun SettingsDecks(
                 Text(stringResource(R.string.deck_due_count_info), color = MaterialTheme.colorScheme.primary)
                 Text(stringResource(R.string.deck_new_count_info), color = MaterialTheme.colorScheme.tertiary)
                 Text(stringResource(R.string.deck_remaining_count_info), color = MaterialTheme.colorScheme.secondary)
+                Text(stringResource(R.string.deck_swipe_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

@@ -17,6 +17,7 @@ fun SettingsPlane(
     onBack: () -> Unit,
     floatingActionButton: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
+    snackbarHostState: SnackbarHostState? = null,
     content: @Composable () -> Unit
 ) {
     Scaffold(
@@ -30,7 +31,10 @@ fun SettingsPlane(
                 actions = actions
             )
         },
-        floatingActionButton = floatingActionButton
+        floatingActionButton = floatingActionButton,
+        snackbarHost = {
+            snackbarHostState?.let { SnackbarHost(it) }
+        }
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             content()
