@@ -18,9 +18,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import godocards.app.shared.generated.resources.Res
-import godocards.app.shared.generated.resources.compose_multiplatform
+import org.godolang.cards.app.resources.Resources
+import org.godolang.cards.app.resources.app_name
+import org.godolang.cards.app.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 @Preview
@@ -43,8 +45,8 @@ fun App() {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+                    Image(painterResource(Resources.drawable.compose_multiplatform), null)
+                    Text("${stringResource(Resources.string.app_name)} - Compose: $greeting")
                 }
             }
         }
