@@ -15,7 +15,7 @@ fun SettingDescriptionRow(title: String, description: String) {
         overlineContent = null,
         supportingContent = { Text(description) },
         colors = ListItemDefaults.colors(),
-        elevation = ListItemDefaults.elevation(ListItemDefaults.Elevation),
+        elevation = ListItemDefaults.elevation(),
         content = { Text(title) },
     )
 }

@@ -25,7 +25,7 @@ fun SettingToggleRow(
         overlineContent = null,
         supportingContent = description?.let { { Text(it) } },
         colors = ListItemDefaults.colors(),
-        elevation = ListItemDefaults.elevation(ListItemDefaults.Elevation),
+        elevation = ListItemDefaults.elevation(),
         content = { Text(title) },
     )
 }

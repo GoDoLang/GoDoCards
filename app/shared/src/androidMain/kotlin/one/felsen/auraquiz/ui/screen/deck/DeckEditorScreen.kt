@@ -1,5 +1,6 @@
 package one.felsen.auraquiz.ui.screen.deck
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,11 +10,15 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,10 +29,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -51,6 +55,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun DeckEditorScreen(
     isEditMode: Boolean = false,
     initialName: String = "",
@@ -61,10 +66,12 @@ fun DeckEditorScreen(
     onDelete: () -> Unit = {},
     onSave: (name: String, description: String, authors: String, creationDateMillis: Long?) -> Unit = { _, _, _, _ -> }
 ) {
-    var name by remember { mutableStateOf(initialName) }
-    var description by remember { mutableStateOf(initialDescription) }
-    var authors by remember { mutableStateOf(initialAuthors) }
+    val name = rememberTextFieldState(initialName)
+    val description = rememberTextFieldState(initialDescription)
+    val authors = rememberTextFieldState(initialAuthors)
+    val canSave by remember { derivedStateOf { name.text.isNotBlank() } }
 
+    val scrollState = rememberScrollState()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val title = stringResource(if (isEditMode) Resources.string.edit_deck else Resources.string.create_deck)
@@ -90,13 +97,13 @@ fun DeckEditorScreen(
                     IconButton(
                         onClick = {
                             onSave(
-                                name.trim(),
-                                description.trim(),
-                                authors.trim(),
+                                name.text.toString().trim(),
+                                description.text.toString().trim(),
+                                authors.text.toString().trim(),
                                 initialCreationDateMillis
                             )
                         },
-                        enabled = name.isNotBlank()
+                        enabled = canSave
                     ) {
                         Icon(
                             imageVector = Icons.Default.Check,
@@ -110,26 +117,23 @@ fun DeckEditorScreen(
     ) { innerPadding ->
         DeckEditorContent(
             innerPadding = innerPadding,
+            scrollState = scrollState,
             name = name,
-            onNameChange = { name = it },
             description = description,
-            onDescriptionChange = { description = it },
             authors = authors,
-            onAuthorsChange = { authors = it },
             creationDateMillis = initialCreationDateMillis
         )
     }
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 private fun DeckEditorContent(
     innerPadding: PaddingValues,
-    name: String,
-    onNameChange: (String) -> Unit,
-    description: String,
-    onDescriptionChange: (String) -> Unit,
-    authors: String,
-    onAuthorsChange: (String) -> Unit,
+    scrollState: ScrollState,
+    name: TextFieldState,
+    description: TextFieldState,
+    authors: TextFieldState,
     creationDateMillis: Long?
 ) {
     Column(
@@ -137,7 +141,7 @@ private fun DeckEditorContent(
             .fillMaxSize()
             .padding(innerPadding)
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
@@ -147,32 +151,30 @@ private fun DeckEditorContent(
         )
 
         OutlinedTextField(
-            value = name,
-            onValueChange = onNameChange,
+            state = name,
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(Resources.string.name)) },
             placeholder = { Text(stringResource(Resources.string.deck_name_example)) },
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
         )
 
         OutlinedTextField(
-            value = description,
-            onValueChange = onDescriptionChange,
+            state = description,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 120.dp),
             label = { Text(stringResource(Resources.string.description)) },
-            placeholder = { Text(stringResource(Resources.string.deck_description_hint)) }
+            placeholder = { Text(stringResource(Resources.string.deck_description_hint)) },
+            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 4, maxHeightInLines = 4)
         )
 
         OutlinedTextField(
-            value = authors,
-            onValueChange = onAuthorsChange,
+            state = authors,
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(Resources.string.authors)) },
             placeholder = { Text(stringResource(Resources.string.authors_example)) },
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
         )
 

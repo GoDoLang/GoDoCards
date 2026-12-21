@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
@@ -89,7 +89,7 @@ fun DeckScreen(
         title = stringResource(Resources.string.deck), onBack = onBack,
         actions = {
             IconButton(onClick = { sortMenuExpanded = true }) {
-                Icon(Icons.Filled.Sort, contentDescription = stringResource(Resources.string.sort_cards))
+                Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(Resources.string.sort_cards))
             }
             DropdownMenu(expanded = sortMenuExpanded, onDismissRequest = { sortMenuExpanded = false }) {
                 DeckCardSortOrder.entries.forEach { order ->
@@ -190,9 +190,7 @@ fun DeckScreen(
                         items = cards,
                         indexId = { it.card.id },
                         onItemClicked = { card -> onSelectCard(card.card.id) }
-                    ) { _, cardWithData ->
-                        val card = cardWithData.card
-                        val cardData = cardWithData.cardData
+                    ) { _, (val card, val cardData) ->
 
                         Row(
                             modifier = Modifier

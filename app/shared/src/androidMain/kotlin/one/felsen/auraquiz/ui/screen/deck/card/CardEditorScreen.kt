@@ -8,11 +8,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,6 +26,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -62,20 +67,31 @@ fun CardEditorScreen(
 
 
 
-    var title by remember { mutableStateOf(initialCard?.title ?: "") }
-    var hint by remember { mutableStateOf(initialCard?.hint ?: "") }
-    var explanation by remember { mutableStateOf(initialCard?.explanation ?: "") }
+    val title = rememberTextFieldState(initialCard?.title ?: "")
+    val hint = rememberTextFieldState(initialCard?.hint ?: "")
+    val explanation = rememberTextFieldState(initialCard?.explanation ?: "")
 
-    var front by remember { mutableStateOf(if(data is CardData.Flashcard) data.front else "") }
-    var back by remember { mutableStateOf(if(data is CardData.Flashcard) data.back else "") }
+    val flashcard = data as? CardData.Flashcard
+    val front = rememberTextFieldState(flashcard?.front ?: "")
+    val back = rememberTextFieldState(flashcard?.back ?: "")
     var random by remember { mutableStateOf(if(data is CardData.Flashcard) data.random else false) }
-    var question by remember(initialCard?.id) { mutableStateOf(initialMultipleChoice?.question ?: "") }
-    var correctAnswer by remember(initialCard?.id) { mutableStateOf(initialMultipleChoice?.answer ?: "") }
+    val question = rememberTextFieldState(initialMultipleChoice?.question ?: "")
+    val correctAnswer = rememberTextFieldState(initialMultipleChoice?.answer ?: "")
     val distractors = remember(initialCard?.id) {
-        mutableStateListOf<String>().apply { addAll(initialMultipleChoice?.distractorAnswers.orEmpty()) }
+        mutableStateListOf<TextFieldState>().apply {
+            initialMultipleChoice?.distractorAnswers.orEmpty().forEach { add(TextFieldState(it)) }
+        }
     }
-    val validMultipleChoice = question.isNotBlank() && correctAnswer.isNotBlank() &&
-        distractors.any { it.isNotBlank() && !it.trim().equals(correctAnswer.trim(), ignoreCase = true) }
+    val validMultipleChoice by remember {
+        derivedStateOf {
+            val answer = correctAnswer.text.toString().trim()
+            question.text.isNotBlank() && answer.isNotEmpty() &&
+                distractors.any {
+                    val distractor = it.text.toString().trim()
+                    distractor.isNotEmpty() && !distractor.equals(answer, ignoreCase = true)
+                }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -98,21 +114,26 @@ fun CardEditorScreen(
                     onClick = {
                         val cardData = when (selectedCardType) {
                             CardType.MULTIPLE_CHOICE -> {
-                                val normalizedAnswer = correctAnswer.trim()
+                                val normalizedAnswer = correctAnswer.text.toString().trim()
                                 val normalizedDistractors = distractors
-                                    .map(String::trim)
+                                    .map { it.text.toString().trim() }
                                     .filter { it.isNotEmpty() }
                                     .filterNot { it.equals(normalizedAnswer, ignoreCase = true) }
                                     .distinctBy { it.lowercase() }
-                                CardData.MultipleChoice(question.trim(), normalizedAnswer, normalizedDistractors)
+                                CardData.MultipleChoice(question.text.toString().trim(), normalizedAnswer, normalizedDistractors)
                             }
                             else -> CardData.Flashcard(
-                            front = front,
-                            back = back,
+                            front = front.text.toString(),
+                            back = back.text.toString(),
                             random = random
                         )
                         }
-                        onSave(title, hint, explanation, cardData)
+                        onSave(
+                            title.text.toString(),
+                            hint.text.toString(),
+                            explanation.text.toString(),
+                            cardData
+                        )
                     }
                 ) {
                     Text(stringResource(Resources.string.save))
@@ -140,11 +161,9 @@ fun CardEditorScreen(
                 // 1. The Common Data (Title, Hint, Explanation)
                 CommonCardFields(
                     title = title,
-                    onTitleChange = { title = it },
                     hint = hint,
-                    onHintChange = { hint = it },
-                    explanation = explanation,
-                    onExplanationChange = { explanation = it })
+                    explanation = explanation
+                )
 
                 HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.primaryContainer)
 
@@ -152,18 +171,16 @@ fun CardEditorScreen(
                 when (selectedCardType) {
                     CardType.FLASHCARD -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         OutlinedTextField(
-                            value = front,
-                            onValueChange = { front = it },
+                            state = front,
                             label = { Text(stringResource(Resources.string.front_prompt)) },
                             modifier = Modifier.fillMaxWidth(),
-                            minLines = 3
+                            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 3)
                         )
                         OutlinedTextField(
-                            value = back,
-                            onValueChange = { back = it },
+                            state = back,
                             label = { Text(stringResource(Resources.string.back_answer)) },
                             modifier = Modifier.fillMaxWidth(),
-                            minLines = 3
+                            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 3)
                         )
                         SettingToggleRow(
                             title = stringResource(Resources.string.randomize_front_back),
@@ -175,12 +192,9 @@ fun CardEditorScreen(
                     }
                     CardType.MULTIPLE_CHOICE -> MultipleChoiceForm(
                         question = question,
-                        onQuestionChange = { question = it },
                         correctAnswer = correctAnswer,
-                        onCorrectAnswerChange = { correctAnswer = it },
                         distractors = distractors,
-                        onDistractorChange = { index, value -> distractors[index] = value },
-                        onAddDistractor = { distractors.add("") },
+                        onAddDistractor = { distractors.add(TextFieldState()) },
                         onRemoveDistractor = { distractors.removeAt(it) }
                     )
                     else -> Unit

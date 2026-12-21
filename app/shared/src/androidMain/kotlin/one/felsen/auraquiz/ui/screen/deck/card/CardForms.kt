@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -89,30 +92,31 @@ fun NoteForm() {
 
 // 4. MULTIPLE CHOICE
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun MultipleChoiceForm(
-    question: String,
-    onQuestionChange: (String) -> Unit,
-    correctAnswer: String,
-    onCorrectAnswerChange: (String) -> Unit,
-    distractors: List<String>,
-    onDistractorChange: (Int, String) -> Unit,
+    question: TextFieldState,
+    correctAnswer: TextFieldState,
+    distractors: List<TextFieldState>,
     onAddDistractor: () -> Unit,
     onRemoveDistractor: (Int) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
-            value = question, onValueChange = onQuestionChange,
-            label = { Text(stringResource(Resources.string.question)) }, modifier = Modifier.fillMaxWidth()
+            state = question,
+            label = { Text(stringResource(Resources.string.question)) },
+            modifier = Modifier.fillMaxWidth(),
+            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 3)
         )
         OutlinedTextField(
-            value = correctAnswer, onValueChange = onCorrectAnswerChange,
-            label = { Text(stringResource(Resources.string.correct_answer)) }, modifier = Modifier.fillMaxWidth()
+            state = correctAnswer,
+            label = { Text(stringResource(Resources.string.correct_answer)) },
+            modifier = Modifier.fillMaxWidth(),
+            lineLimits = TextFieldLineLimits.SingleLine
         )
         HorizontalDivider()
-        DynamicListEditor(
+        DynamicTextFieldListEditor(
             listTitle = stringResource(Resources.string.wrong_answers),
             items = distractors,
-            onItemChange = onDistractorChange,
             onAddItem = onAddDistractor,
             onRemoveItem = onRemoveDistractor
         )

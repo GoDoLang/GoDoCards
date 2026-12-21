@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -34,27 +37,30 @@ import org.jetbrains.compose.resources.stringResource
 
 // --- COMMON FIELDS ---
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun CommonCardFields(
-    title: String, onTitleChange: (String) -> Unit,
-    hint: String, onHintChange: (String) -> Unit,
-    explanation: String, onExplanationChange: (String) -> Unit
+    title: TextFieldState,
+    hint: TextFieldState,
+    explanation: TextFieldState
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
-            value = title, onValueChange = onTitleChange,
+            state = title,
             label = { Text(stringResource(Resources.string.card_title_required)) },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            lineLimits = TextFieldLineLimits.SingleLine
         )
         OutlinedTextField(
-            value = hint, onValueChange = onHintChange,
+            state = hint,
             label = { Text(stringResource(Resources.string.hint_optional)) },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            lineLimits = TextFieldLineLimits.SingleLine
         )
         OutlinedTextField(
-            value = explanation, onValueChange = onExplanationChange,
+            state = explanation,
             label = { Text(stringResource(Resources.string.explanation_optional)) },
             modifier = Modifier.fillMaxWidth(),
-            minLines = 2
+            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 3)
         )
     }
 }
@@ -89,6 +95,42 @@ fun DynamicListEditor(
             }
         }
         
+        TextButton(onClick = onAddItem) {
+            Icon(Icons.Default.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(Resources.string.add_item))
+        }
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun DynamicTextFieldListEditor(
+    listTitle: String,
+    items: List<TextFieldState>,
+    onAddItem: () -> Unit,
+    onRemoveItem: (index: Int) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(listTitle, style = MaterialTheme.typography.titleMedium)
+
+        items.forEachIndexed { index, itemState ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedTextField(
+                    state = itemState,
+                    modifier = Modifier.weight(1f),
+                    lineLimits = TextFieldLineLimits.SingleLine
+                )
+                IconButton(onClick = { onRemoveItem(index) }) {
+                    Icon(Icons.Default.Close, contentDescription = stringResource(Resources.string.remove_item), tint = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
+
         TextButton(onClick = onAddItem) {
             Icon(Icons.Default.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
