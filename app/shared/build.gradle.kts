@@ -92,6 +92,8 @@ kotlin {
             implementation(libs.jetbrains.lifecycle.viewmodelNavigation3)
 
             api(ktorLibs.client.engineDefaults)
+            implementation(libs.ktor.clientContentNegotiation)
+            implementation(libs.ktor.clientSerializationJson)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
